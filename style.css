@@ -436,10 +436,10 @@ body{background:radial-gradient(ellipse at 68% 16%,rgba(13,91,111,.12),transpare
 .mode-info{left:14px;right:14px;bottom:13px}
 .mode-info b{font-size:17px;letter-spacing:.7px}
 .mode-info small{font-size:11px;color:#a8bac9}
-.art-team{background:radial-gradient(ellipse at 72% 34%,rgba(56,190,203,.52),transparent 24%),linear-gradient(135deg,transparent 0 38%,rgba(55,103,119,.55) 38.3% 40%,transparent 40.3%),linear-gradient(145deg,#1d4051,#102131 62%,#0a1420)}
-.art-solo{background:radial-gradient(ellipse at 70% 30%,rgba(220,125,77,.48),transparent 24%),linear-gradient(135deg,transparent 0 43%,rgba(140,89,66,.45) 43.3% 45%,transparent 45.3%),linear-gradient(145deg,#49372f,#24232d 62%,#111824)}
+.art-team{background-image:url("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125");background-position:center 48%;background-size:cover}
+.art-solo{background-image:url("https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg&h=810&w=1440");background-position:center 48%;background-size:cover}
 .art-training{background-image:linear-gradient(0deg,rgba(3,9,16,.2),rgba(3,9,16,.05)),url("https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/");background-position:center 48%;background-size:cover}
-.art-survival{background:radial-gradient(ellipse at 70% 30%,rgba(149,174,88,.42),transparent 25%),linear-gradient(135deg,transparent 0 42%,rgba(99,126,76,.42) 42.3% 44%,transparent 44.3%),linear-gradient(145deg,#344532,#1c2a27 62%,#101923)}
+.art-survival{background-image:url("https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png");background-position:center 52%;background-size:cover}
 .soon{z-index:3;position:absolute;right:10px;top:10px;background:rgba(4,10,17,.8);border:1px solid rgba(255,159,113,.35);color:#ffad87;padding:4px 7px;font-size:8px;letter-spacing:1px}
 .mode-check{z-index:4;top:10px;right:10px;width:23px;height:23px;display:grid;place-items:center;border:1px solid var(--cyan);background:rgba(5,18,25,.85);color:var(--cyan)}
 .right-column{border-left:1px solid rgba(111,164,187,.15);padding-left:clamp(14px,1.6vw,24px)}
