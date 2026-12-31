@@ -17,3 +17,5 @@
 .mobile-controls.editing{outline:1px dashed rgba(38,217,232,.7);outline-offset:5px}
 .mobile-controls.editing .joystick,.mobile-controls.editing .action-controls{outline:1px dashed var(--orange);touch-action:none;cursor:move}
 @media(max-width:800px){.gear-button{top:calc(60px + env(safe-area-inset-top));right:10px}}
+
+.mobile-controls .joystick,.mobile-controls .action-controls{transform:scale(var(--control-scale,1));transform-origin:bottom center}.art-training{background:radial-gradient(ellipse at 55% 25%,rgba(38,217,232,.55),transparent 42%),linear-gradient(130deg,#173b49,#101827)}
