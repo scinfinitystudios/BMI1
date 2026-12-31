@@ -345,3 +345,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scro
 .control-hub-panel [hidden]{display:none!important}
 body.lobby-controls-editing .lobby-edit-target{outline:2px dashed var(--orange)!important;outline-offset:4px;cursor:move!important;touch-action:none!important;position:relative;z-index:70}
 body.lobby-controls-editing .lobby-edit-target:after{pointer-events:none}
+
+/* Apply saved Lobby control transforms without changing the page layout flow. */
+.lobby-edit-target{transform:var(--lobby-control-transform,none)}
+body.lobby-controls-editing .lobby-edit-target{touch-action:none;user-select:none;-webkit-user-select:none}
+body.lobby-controls-editing .lobby-edit-target.lobby-edit-selected{outline-color:var(--cyan)!important;outline-style:solid!important}
