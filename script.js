@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const mount = document.querySelector('#operator3d');
 let scene, camera, renderer, operator, mixer, clock;
 let targetRotation = -0.12;
+let idleTime = 0;
 let toastTimer;
 
 function material(color, roughness=.72, metalness=.12) {
@@ -128,7 +129,7 @@ function init3D() {
 
     loader.load(modelUrl, (gltf) => {
       try {
-        attachOperatorModel(gltf, true, modelUrl);
+        attachOperatorModel(gltf, false, modelUrl);
       } catch (error) {
         console.error('No se pudo preparar el modelo animado; se usará el modelo de respaldo:', error);
         loader.load(fallbackUrl, (fallback) => {
@@ -168,8 +169,11 @@ function init3D() {
     const animate=()=>{
       requestAnimationFrame(animate);
       const delta=clock.getDelta();
-      // La animación esquelética Idle_Elite mueve el cuerpo del operador.
+      // Idle de exhibición: movimiento sutil de todo el modelo, sin deformar la malla.
+      idleTime += delta;
       if (mixer) mixer.update(delta);
+      operator.position.y = Math.sin(idleTime * 1.8) * 0.025;
+      operator.rotation.z = Math.sin(idleTime * 1.15) * 0.009;
       operator.rotation.y += (targetRotation - operator.rotation.y)*0.035;
       renderer.render(scene,camera);
     };
