@@ -89,34 +89,76 @@ function init3D() {
     const label = document.querySelector('#operatorName');
     if (label) label.textContent = 'KUNOICHI';
 
-    const modelUrl = new URL('./kunoichi-idle-elite.glb', import.meta.url).href;
     const loader = new GLTFLoader();
-    loader.load(modelUrl, (gltf) => {
+
+    const attachOperatorModel = (gltf, animated, sourceUrl) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);
       const size = bounds.getSize(new THREE.Vector3());
       const center = bounds.getCenter(new THREE.Vector3());
-      const scale = 2.55 / Math.max(size.y, 0.01);
+      if (!Number.isFinite(size.y) || size.y < 0.05) {
+        throw new Error('El modelo no tiene dimensiones válidas.');
+      }
+      const scale = 2.55 / size.y;
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale, -bounds.min.y*scale-.04, -center.z*scale);
       model.traverse((child) => {
-        if (child.isMesh) { child.castShadow=true; child.receiveShadow=true; }
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          if (child.material) {
+            child.material.needsUpdate = true;
+          }
+        }
       });
       operator.add(model);
-      if (gltf.animations && gltf.animations.length) {
+
+      if (animated && gltf.animations && gltf.animations.length) {
         mixer = new THREE.AnimationMixer(model);
         const idleClip = gltf.animations.find((clip) => clip.name === 'Idle_Elite') || gltf.animations[0];
         mixer.clipAction(idleClip).reset().play();
         console.info('NEON STRIKE: animación activa', idleClip.name, '·', idleClip.duration, 's');
-      } else {
-        console.warn('Kunoichi cargada, pero el GLB no contiene animaciones.');
       }
-      console.info('NEON STRIKE: Kunoichi cargada desde', modelUrl);
+      console.info('NEON STRIKE: modelo cargado desde', sourceUrl, 'dimensiones:', size);
+    };
+
+    const fallbackUrl = new URL('./kunoichi-light.glb', import.meta.url).href;
+    const modelUrl = new URL('./kunoichi-idle-elite.glb', import.meta.url).href;
+
+    loader.load(modelUrl, (gltf) => {
+      try {
+        attachOperatorModel(gltf, true, modelUrl);
+      } catch (error) {
+        console.error('No se pudo preparar el modelo animado; se usará el modelo de respaldo:', error);
+        loader.load(fallbackUrl, (fallback) => {
+          try {
+            attachOperatorModel(fallback, false, fallbackUrl);
+            if (label) label.textContent = 'KUNOICHI';
+          } catch (fallbackError) {
+            if (label) label.textContent = 'ERROR DE MODELO';
+            console.error('También falló el modelo de respaldo:', fallbackError);
+          }
+        }, undefined, (fallbackError) => {
+          if (label) label.textContent = 'ERROR DE CARGA';
+          console.error('No se pudo cargar el modelo de respaldo:', fallbackUrl, fallbackError);
+        });
+      }
     }, (progress) => {
-      if (progress.total) console.info('Kunoichi:',Math.round(progress.loaded/progress.total*100)+'%');
+      if (progress.total) console.info('Kunoichi:', Math.round(progress.loaded/progress.total*100)+'%');
     }, (error) => {
-      if (label) label.textContent = 'KUNOICHI · ERROR DE CARGA';
-      console.error('Error cargando Kunoichi:',modelUrl,error);
+      console.error('Error cargando el modelo animado:', modelUrl, error);
+      loader.load(fallbackUrl, (fallback) => {
+        try {
+          attachOperatorModel(fallback, false, fallbackUrl);
+          if (label) label.textContent = 'KUNOICHI';
+        } catch (fallbackError) {
+          if (label) label.textContent = 'ERROR DE MODELO';
+          console.error('También falló el modelo de respaldo:', fallbackError);
+        }
+      }, undefined, (fallbackError) => {
+        if (label) label.textContent = 'ERROR DE CARGA';
+        console.error('No se pudo cargar el modelo de respaldo:', fallbackUrl, fallbackError);
+      });
     });
 
     clock=new THREE.Clock();
