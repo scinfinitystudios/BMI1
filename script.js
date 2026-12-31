@@ -248,7 +248,8 @@ document.querySelectorAll('[data-settings-tab]').forEach(tab=>tab.addEventListen
 function openSettings() {
   document.querySelector('#graphicsQuality').value = settings.graphics;
   document.querySelector('#rotationSensitivity').value = settings.sensitivity;
-  document.querySelector('#uiSounds').checked = settings.uiSounds;
+  document.querySelector('#settingSounds').checked = settings.uiSounds;
+  document.querySelector('#settingAudio').checked = settings.uiSounds;
   document.querySelector('#reduceMotion').checked = settings.reduceMotion;
   document.querySelector('#lobbyAimZoom').checked = settings.aimZoom !== false;
   updateSensitivityLabel();
@@ -266,7 +267,8 @@ function updateSensitivityLabel() {
 }
 document.querySelector('#graphicsQuality').addEventListener('change', e => { settings.graphics=e.target.value; saveSettings(); });
 document.querySelector('#rotationSensitivity').addEventListener('input', e => { settings.sensitivity=Number(e.target.value); updateSensitivityLabel(); saveSettings(); });
-document.querySelector('#uiSounds').addEventListener('change', e => { settings.uiSounds=e.target.checked; saveSettings(); });
+document.querySelector('#settingSounds').addEventListener('change', e => { settings.uiSounds=e.target.checked; document.querySelector('#settingAudio').checked=e.target.checked; saveSettings(); });
+document.querySelector('#settingAudio').addEventListener('change', e => { settings.uiSounds=e.target.checked; document.querySelector('#settingSounds').checked=e.target.checked; saveSettings(); });
 document.querySelector('#reduceMotion').addEventListener('change', e => { settings.reduceMotion=e.target.checked; saveSettings(); });
 document.querySelector('#lobbyAimZoom').addEventListener('change', e => { settings.aimZoom=e.target.checked; saveSettings(); });
 document.querySelector('#settingsClose').addEventListener('click', closeSettings);
