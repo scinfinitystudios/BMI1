@@ -239,6 +239,12 @@ document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('clic
 document.querySelector('#rotateLeft').addEventListener('click',()=>{targetRotation-=.14 + settings.sensitivity*.112; playUiTone()});
 document.querySelector('#rotateRight').addEventListener('click',()=>{targetRotation+=.14 + settings.sensitivity*.112; playUiTone()});
 const settingsOverlay = document.querySelector('#settingsOverlay');
+document.querySelectorAll('[data-settings-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+  const key=tab.dataset.settingsTab;
+  document.querySelectorAll('[data-settings-tab]').forEach(item=>item.classList.toggle('active',item===tab));
+  document.querySelectorAll('[data-settings-page]').forEach(page=>page.classList.toggle('active',page.dataset.settingsPage===key));
+}));
+
 function openSettings() {
   document.querySelector('#graphicsQuality').value = settings.graphics;
   document.querySelector('#rotationSensitivity').value = settings.sensitivity;
