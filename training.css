@@ -37,3 +37,61 @@
   .mobile-controls .aim-button,
   .mobile-controls .fire-button{pointer-events:auto}
 }
+
+/* Shooter-style settings center */
+.control-settings{z-index:30;padding:0;background:rgba(3,8,15,.96);backdrop-filter:blur(12px);overflow:auto}
+.control-settings.open{display:flex}
+.settings-screen{width:min(100%,980px);min-height:100%;display:flex;flex-direction:column;background:linear-gradient(145deg,#111f2e,#080f19)}
+.settings-screen-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 24px 16px;border-bottom:1px solid rgba(145,173,205,.18)}
+.settings-screen-head h2{font-size:30px;letter-spacing:1px;margin:5px 0 0}
+.settings-screen-head .panel-close{position:static;font-size:32px}
+.settings-screen-body{display:grid;grid-template-columns:210px 1fr;flex:1;min-height:0}
+.settings-nav{display:flex;flex-direction:column;gap:5px;padding:18px 12px;border-right:1px solid rgba(145,173,205,.16);background:rgba(3,9,16,.3)}
+.settings-nav-btn{min-height:46px;text-align:left;padding:0 15px;border:1px solid transparent;background:transparent;color:#91a5b8;font-weight:900;font-size:12px;letter-spacing:1.2px}
+.settings-nav-btn.active{background:rgba(38,217,232,.1);border-left:3px solid var(--cyan);color:var(--cyan)}
+.settings-content{padding:clamp(18px,4vw,36px);overflow:auto}
+.settings-page{display:none;max-width:650px}.settings-page.active{display:block}
+.settings-page h3{font-size:19px;letter-spacing:1.4px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(145,173,205,.18)}
+.game-setting-row{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid rgba(145,173,205,.13)}
+.game-setting-row span b,.game-setting-row span small{display:block}.game-setting-row span b{font-size:14px}.game-setting-row span small,.setting-note,.hud-preview-row small{display:block;color:#8499ad;font-size:11px;margin-top:5px;line-height:1.45}
+.game-setting-row select{background:#152638;color:#eaf7ff;border:1px solid #38546a;padding:10px;min-width:112px}
+.game-setting-row input[type=range]{accent-color:var(--cyan);width:100%;margin-top:18px}
+.game-setting-row.stacked{display:block}.game-setting-row.stacked output{float:right;color:var(--cyan);font-weight:900}
+.setting-toggle{width:20px;height:20px;accent-color:var(--cyan)}
+.hud-preview-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid rgba(145,173,205,.13)}
+.hud-preview-row b{font-size:13px;letter-spacing:1px}
+.hud-customize-button{border:1px solid var(--cyan);background:rgba(38,217,232,.12);color:var(--cyan);padding:12px 14px;font-size:11px;font-weight:900;letter-spacing:.7px}
+.hud-layout-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.hud-slot{min-height:56px;border:1px solid #344b5d;background:#0c1825;color:#c0cfdb;font-weight:900;text-align:left;padding:10px 13px}
+.hud-slot.active{border-color:var(--cyan);color:var(--cyan);background:rgba(38,217,232,.1)}
+.hud-slot small{display:block;font-size:9px;margin-top:4px;color:#8197aa}
+.settings-screen-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(145,173,205,.18);color:#8297aa;font-size:10px}
+.settings-done{min-width:120px;height:42px;border:0;background:var(--cyan);color:#06121a;font-weight:900;letter-spacing:1px}
+/* HUD editor: edit the actual in-game overlay in place */
+.hud-editor{display:none;position:absolute;z-index:40;inset:0;background:rgba(3,8,15,.28);pointer-events:none}
+.hud-editor.open{display:block}
+.hud-editor-top{position:absolute;top:0;left:0;right:0;min-height:62px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(4,10,18,.9);border-bottom:1px solid rgba(38,217,232,.35);pointer-events:auto}
+.hud-editor-top>div{text-align:center}.hud-editor-top b,.hud-editor-top small{display:block}.hud-editor-top b{font-size:12px;letter-spacing:1.2px}.hud-editor-top small{font-size:9px;color:var(--cyan);margin-top:3px}
+.hud-editor-back,.hud-editor-reset{border:1px solid #496174;background:#102031;padding:9px 11px;font-size:10px;font-weight:900;letter-spacing:.6px}
+.hud-editor-hint{position:absolute;top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:7px 10px;background:rgba(4,10,18,.78);color:#c5d9e7;font-size:9px;letter-spacing:.8px;white-space:nowrap}
+.hud-editor-tools{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:14px 16px;background:rgba(7,17,28,.94);border:1px solid rgba(38,217,232,.45);box-shadow:0 10px 35px #000;pointer-events:auto}
+.hud-selected-name{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--cyan);margin-bottom:10px}
+.hud-editor-tools label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0;color:#aebfcd;font-size:10px;font-weight:800;letter-spacing:.8px}
+.hud-editor-tools output{color:var(--cyan)}.hud-editor-tools input{grid-column:1/3;width:100%;accent-color:var(--cyan)}
+.hud-editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.hud-editor-actions button{height:38px;border:1px solid #496174;background:#122235;font-size:11px;font-weight:900;letter-spacing:1px}
+.hud-editor-actions #hudSave{background:var(--cyan);border-color:var(--cyan);color:#06121a}
+.mobile-controls.hud-editing{z-index:45;pointer-events:none}
+.mobile-controls.hud-editing .joystick,.mobile-controls.hud-editing .aim-button,.mobile-controls.hud-editing .fire-button{pointer-events:auto;outline:2px dashed rgba(255,112,71,.9);box-shadow:0 0 0 4px rgba(255,112,71,.15);touch-action:none}
+.mobile-controls.hud-editing .hud-selected{outline:2px solid var(--cyan)!important;box-shadow:0 0 0 5px rgba(38,217,232,.2)!important}
+.mobile-controls.hud-editing .action-controls{display:contents}
+@media(max-width:650px){
+ .settings-screen-head{padding-left:15px;padding-right:15px}
+ .settings-screen-body{grid-template-columns:104px 1fr}
+ .settings-nav{padding:12px 6px}.settings-nav-btn{padding:0 8px;font-size:10px;min-height:43px}
+ .settings-content{padding:18px 13px}
+ .settings-screen-footer{padding-left:14px;padding-right:14px}
+ .hud-editor-top b{font-size:10px}.hud-editor-back,.hud-editor-reset{padding:8px 7px;font-size:9px}
+ .hud-editor-hint{font-size:8px;max-width:94%;overflow:hidden}
+ .hud-editor-tools{left:8px;right:8px;padding:11px 13px}
+}
