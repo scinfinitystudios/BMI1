@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1100">
+<defs>
+ <linearGradient id="suit" x2="1" y2="1"><stop stop-color="#536777"/><stop offset=".48" stop-color="#1c2d3d"/><stop offset="1" stop-color="#0b1521"/></linearGradient>
+ <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#35495a"/><stop offset="1" stop-color="#101c29"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#e0b59b"/><stop offset="1" stop-color="#9d6d5d"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#263441"/><stop offset=".5" stop-color="#101820"/><stop offset="1" stop-color="#050a10"/></linearGradient>
+ <linearGradient id="visor" x2="1" y2="1"><stop stop-color="#5df5ff"/><stop offset=".35" stop-color="#164c62"/><stop offset="1" stop-color="#08131f"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="365" cy="1030" rx="205" ry="28" fill="#000" opacity=".55" filter="url(#glow)"/>
+<!-- backpack -->
+<path d="M250 350 Q205 370 210 520 L225 670 300 660 320 390Z" fill="#101b27" stroke="#536879" stroke-width="8"/>
+<path d="M245 410 L210 460 220 590 260 580Z" fill="#263b4b"/>
+<path d="M255 465 L228 485 230 550 258 544Z" fill="#22d9e8" opacity=".75"/>
+<!-- legs -->
+<path d="M280 650 L425 650 415 815 405 940 355 954 330 815 305 950 250 950 258 790Z" fill="url(#suit)" stroke="#607384" stroke-width="8"/>
+<path d="M276 720 L333 735 320 825 270 840Z M365 730 L418 715 405 830 362 840Z" fill="#111e2b" stroke="#526879" stroke-width="6"/>
+<path d="M250 930 L315 930 330 1000 238 1008 210 985Z M355 935 L410 925 445 990 430 1010 340 1005Z" fill="#0b131d" stroke="#526475" stroke-width="8"/>
+<path d="M220 982 L322 982 330 1008 210 1015Z M340 985 L440 985 454 1012 340 1016Z" fill="#26d9e8" opacity=".65"/>
+<!-- torso -->
+<path d="M275 320 Q350 285 430 320 L475 565 440 700 275 700 235 565Z" fill="url(#suit)" stroke="#718696" stroke-width="9"/>
+<path d="M285 365 L420 365 438 580 270 580Z" fill="url(#cloth)" stroke="#718696" stroke-width="5"/>
+<path d="M300 405 L405 405 418 540 288 540Z" fill="#172635" stroke="#0a111a" stroke-width="8"/>
+<path d="M310 420 L395 420 395 485 310 485Z" fill="#263e50"/>
+<path d="M315 500 L390 500 390 545 315 545Z" fill="#0b1722"/>
+<path d="M345 430 L375 430 375 465 345 465Z" fill="#25dbea"/>
+<path d="M278 575 L430 575 445 650 265 650Z" fill="#101a25" stroke="#617889" stroke-width="6"/>
+<!-- arms -->
+<path d="M270 345 Q230 345 210 390 L165 535 195 565 250 470 295 405Z" fill="url(#suit)" stroke="#667b8c" stroke-width="8"/>
+<path d="M165 520 L200 540 180 640 140 625Z" fill="#192a39" stroke="#607485" stroke-width="7"/>
+<path d="M140 610 L182 620 180 675 135 665Z" fill="#0b1520" stroke="#536a7b" stroke-width="6"/>
+<path d="M430 345 Q475 350 495 400 L540 530 510 560 455 470 415 405Z" fill="url(#suit)" stroke="#667b8c" stroke-width="8"/>
+<path d="M520 515 L555 535 580 625 540 642 505 555Z" fill="#1a2c3b" stroke="#607485" stroke-width="7"/>
+<path d="M540 615 L580 610 602 660 560 678Z" fill="#0b1520" stroke="#536a7b" stroke-width="6"/>
+<!-- neck -->
+<path d="M325 280 L395 280 405 350 315 350Z" fill="url(#skin)"/>
+<!-- face -->
+<path d="M300 145 Q360 105 420 150 L430 255 Q410 315 360 325 Q310 310 290 255Z" fill="url(#skin)" stroke="#704d45" stroke-width="6"/>
+<!-- hair back and fringe -->
+<path d="M286 240 Q255 155 300 100 Q350 55 418 95 Q470 130 443 250 L420 220 408 155 Q360 190 306 168Z" fill="url(#hair)" stroke="#070d14" stroke-width="8"/>
+<path d="M300 155 Q335 85 410 115 L435 170 Q385 145 355 168 Q325 185 300 178Z" fill="#182631"/>
+<path d="M415 130 Q465 185 435 290 L415 310 405 220Z" fill="#101923"/>
+<!-- headset -->
+<path d="M285 185 Q260 205 282 265 L300 270 300 195Z M432 185 Q460 205 438 265 L420 270 420 195Z" fill="#101a25" stroke="#5d7888" stroke-width="8"/>
+<rect x="275" y="220" width="30" height="48" rx="10" fill="#263d4e" stroke="#27dce9" stroke-width="5"/>
+<rect x="415" y="220" width="30" height="48" rx="10" fill="#263d4e" stroke="#27dce9" stroke-width="5"/>
+<!-- eyes and mask -->
+<path d="M310 220 L350 220 345 236 310 239Z M370 220 L410 220 410 239 375 236Z" fill="#15232d"/>
+<path d="M315 228 L342 228 M378 228 L403 228" stroke="#e8f4f8" stroke-width="5"/>
+<path d="M310 250 Q360 270 410 250 L402 295 Q360 320 318 295Z" fill="#111d29" stroke="#536b7a" stroke-width="6"/>
+<path d="M325 272 L395 272" stroke="#25d9e8" stroke-width="7" opacity=".85"/>
+<!-- shoulder plates -->
+<path d="M250 340 L295 325 315 390 280 425 235 390Z M420 325 L470 340 490 390 450 425 415 390Z" fill="#263b4b" stroke="#8093a1" stroke-width="7"/>
+<path d="M250 360 L285 350 295 380 265 395Z M435 350 L470 360 455 395 425 380Z" fill="#24d8e8" opacity=".7"/>
+<!-- forearm details -->
+<path d="M153 555 L190 565 180 600 145 590Z M540 555 L570 545 585 585 550 598Z" fill="#27d9e8" opacity=".7"/>
+<!-- utility belt -->
+<path d="M270 635 L440 635 445 680 265 680Z" fill="#080f18" stroke="#667b8a" stroke-width="6"/>
+<rect x="340" y="640" width="40" height="35" fill="#263c4b" stroke="#25d9e8" stroke-width="5"/>
+<!-- thigh pouches -->
+<path d="M260 735 L305 740 302 805 255 810Z M375 740 L420 730 425 800 380 810Z" fill="#152535" stroke="#647b8b" stroke-width="6"/>
+<path d="M270 755 L295 755 M390 755 L410 750" stroke="#27d9e8" stroke-width="6"/>
+<!-- rifle held diagonally -->
+<g transform="translate(0 0) rotate(-24 470 530)">
+ <rect x="425" y="455" width="38" height="250" rx="8" fill="#0a1119" stroke="#667c8c" stroke-width="7"/>
+ <rect x="432" y="425" width="24" height="90" fill="#273b4b"/>
+ <rect x="437" y="400" width="14" height="80" fill="#111d28"/>
+ <rect x="430" y="520" width="30" height="80" fill="#243b4c"/>
+ <rect x="435" y="540" width="20" height="35" fill="#25d9e8"/>
+ <path d="M430 600 L460 600 475 680 440 680Z" fill="#101a25" stroke="#526a7b" stroke-width="5"/>
+</g>
+<!-- luminous accents -->
+<path d="M285 390 L300 390 M420 390 L435 390 M285 590 L300 590 M420 590 L435 590" stroke="#2bdcea" stroke-width="8"/>
+</svg>
