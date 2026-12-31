@@ -350,3 +350,15 @@ body.lobby-controls-editing .lobby-edit-target:after{pointer-events:none}
 .lobby-edit-target{transform:var(--lobby-control-transform,none)}
 body.lobby-controls-editing .lobby-edit-target{touch-action:none;user-select:none;-webkit-user-select:none}
 body.lobby-controls-editing .lobby-edit-target.lobby-edit-selected{outline-color:var(--cyan)!important;outline-style:solid!important}
+
+/* Categorías del menú de ajustes integrado en el Lobby */
+.lobby-settings-panel{width:min(650px,100%)}
+.lobby-settings-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 8px;padding-bottom:12px;border-bottom:1px solid rgba(145,173,205,.15)}
+.lobby-settings-tabs button{flex:1;min-width:88px;padding:11px 8px;background:#101e2d;border:1px solid #30485d;color:#8fa6ba;font:800 11px var(--display);letter-spacing:.8px;cursor:pointer}
+.lobby-settings-tabs button.active{color:var(--cyan);border-color:var(--cyan);background:rgba(38,217,232,.12)}
+.lobby-settings-page{display:none;min-height:190px}
+.lobby-settings-page.active{display:block}
+.lobby-settings-page .settings-group{margin-top:0;border-top:0;padding-top:12px}
+.settings-page-copy{max-width:480px;color:#8da2b6;font-size:12px;line-height:1.6;margin:14px 0}
+.lobby-settings-page .control-editor-link{display:inline-block;margin:8px 0 0}
+@media(max-width:520px){.lobby-settings-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.lobby-settings-tabs button{min-width:0;font-size:10px;padding:10px 4px}.lobby-settings-page{min-height:210px}}
