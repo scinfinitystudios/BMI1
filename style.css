@@ -332,3 +332,16 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scro
 .control-editor-link{margin:10px 0 0 auto;padding:9px 12px;border:1px solid rgba(38,217,232,.35);background:rgba(38,217,232,.07);color:#8cecf3;font:700 11px var(--display);letter-spacing:1px;cursor:pointer}.control-editor-link:hover{border-color:var(--cyan);background:rgba(38,217,232,.14)}
 
 .art-training{background-image:url("https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/");background-position:center 48%;background-size:cover;background-repeat:no-repeat}
+
+/* Centralized control editor — Lobby */
+.control-hub-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,7,13,.86);backdrop-filter:blur(9px)}
+.control-hub-overlay.open{display:flex}
+.control-hub-panel{position:relative;width:min(590px,100%);max-height:92vh;overflow:auto;padding:clamp(20px,4vw,32px);background:linear-gradient(145deg,#142437,#09121e 72%);border:1px solid rgba(53,211,226,.4);box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.control-hub-panel h2{font:900 clamp(30px,7vw,42px)/.95 var(--display);letter-spacing:1px;margin:12px 0 6px}
+.control-hub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 8px}
+.control-hub-tabs button{height:42px;background:#101e2d;border:1px solid #38566c;color:#9db2c5;font:800 13px var(--display);letter-spacing:1px}
+.control-hub-tabs button.active{border-color:var(--cyan);background:rgba(38,217,232,.12);color:var(--cyan)}
+.control-hub-panel .start-button{width:100%;height:44px;margin-top:12px}
+.control-hub-panel [hidden]{display:none!important}
+body.lobby-controls-editing .lobby-edit-target{outline:2px dashed var(--orange)!important;outline-offset:4px;cursor:move!important;touch-action:none!important;position:relative;z-index:70}
+body.lobby-controls-editing .lobby-edit-target:after{pointer-events:none}
