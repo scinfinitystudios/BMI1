@@ -123,7 +123,8 @@ function init3D() {
     };
 
     const fallbackUrl = new URL('./kunoichi-light.glb', import.meta.url).href;
-    const modelUrl = new URL('./kunoichi-idle-elite.glb', import.meta.url).href;
+    // Usar primero el GLB original completo: el rig experimental está mostrando solo las piernas.
+    const modelUrl = fallbackUrl;
 
     loader.load(modelUrl, (gltf) => {
       try {
