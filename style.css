@@ -365,7 +365,7 @@ body.lobby-controls-editing .lobby-edit-target.lobby-edit-selected{outline-color
 
 /* Lobby settings: same structure and visual rules as Training */
 /* Shooter-style settings center */
-.lobby-game-settings{z-index:30;padding:0;background:rgba(3,8,15,.96);backdrop-filter:blur(12px);overflow:auto}
+.lobby-game-settings{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:100;display:none;align-items:stretch;justify-content:center;padding:0;margin:0;background:rgba(3,8,15,.96);backdrop-filter:blur(12px);overflow:auto;overscroll-behavior:contain}
 .lobby-game-settings.open{display:flex}
 .settings-screen{width:min(100%,980px);min-height:100%;display:flex;flex-direction:column;background:linear-gradient(145deg,#111f2e,#080f19)}
 .settings-screen-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 24px 16px;border-bottom:1px solid rgba(145,173,205,.18)}
@@ -395,3 +395,5 @@ body.lobby-controls-editing .lobby-edit-target.lobby-edit-selected{outline-color
 .settings-done{min-width:120px;height:42px;border:0;background:var(--cyan);color:#06121a;font-weight:900;letter-spacing:1px}
 .lobby-game-settings .settings-screen{font-family:Arial,sans-serif;color:#eff8ff}
 
+
+@media(max-width:650px){.lobby-game-settings .settings-screen-head{padding-left:15px;padding-right:15px}.lobby-game-settings .settings-screen-body{grid-template-columns:104px 1fr}.lobby-game-settings .settings-nav{padding:12px 6px}.lobby-game-settings .settings-nav-btn{padding:0 8px;font-size:10px;min-height:43px}.lobby-game-settings .settings-content{padding:18px 13px}.lobby-game-settings .settings-screen-footer{padding-left:14px;padding-right:14px}.lobby-game-settings .hud-preview-row{align-items:flex-start;flex-direction:column}}
