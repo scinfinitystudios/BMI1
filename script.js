@@ -225,7 +225,7 @@ function openModal(){document.querySelector('#modalText').textContent='Modo sele
 document.querySelector('#quickPlay').addEventListener('click',openModal);
 document.querySelector('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));
 document.querySelector('#cancelModal').addEventListener('click',()=>modal.classList.remove('open'));
-document.querySelector('#confirmPlay').addEventListener('click',()=>{modal.classList.remove('open');notify('Buscando escuadrón para '+selectedMode+'…');});
+document.querySelector('#confirmPlay').addEventListener('click',()=>{modal.classList.remove('open');window.location.href='training.html';});
 document.querySelector('#detailsButton').addEventListener('click',()=>notify('Operador KUNOICHI · Clase de asalto'));
 document.querySelector('#profileButton').addEventListener('click',()=>notify('Perfil de RECRUIT_01 · Nivel 12'));
 document.querySelector('.plus').addEventListener('click',()=>notify('La tienda de créditos estará disponible próximamente.'));
