@@ -184,12 +184,12 @@ function setupControlCustomization(){
   gear.addEventListener('click',open);
   document.querySelector('#closeControlSettings').addEventListener('click',close);
   panel.addEventListener('click',e=>{if(e.target===panel)close();});
-  edit.addEventListener('change',()=>{controls.classList.toggle('editing',edit.checked);});
+  edit.addEventListener('change',()=>{controls.classList.toggle('editing',edit.checked);if(edit.checked){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');status.textContent='Arrastra el joystick y los botones. Abre la tuerca para guardar.';}else{panel.classList.add('open');panel.setAttribute('aria-hidden','false');}});
   scale.addEventListener('input',()=>{controlLayout.scale=Number(scale.value);applyLayout();});
   const makeDraggable=(el,key)=>{
     let pointer=null,startX=0,startY=0,baseX=0,baseY=0;
     el.addEventListener('pointerdown',e=>{
-      if(!edit.checked||!panel.classList.contains('open'))return;
+      if(!edit.checked||panel.classList.contains('open'))return;
       e.preventDefault();e.stopPropagation();pointer=e.pointerId;startX=e.clientX;startY=e.clientY;
       const r=el.getBoundingClientRect(),parent=controls.getBoundingClientRect();
       baseX=(r.left-parent.left)/parent.width*100;baseY=(parent.bottom-r.bottom)/parent.height*100;
@@ -208,7 +208,7 @@ function setupControlCustomization(){
   };
   makeDraggable(joy,'joystick');makeDraggable(actions,'actions');
   document.querySelector('#saveControls').addEventListener('click',()=>{
-    try{localStorage.setItem(controlLayoutKey,JSON.stringify(controlLayout));status.textContent='¡Controles guardados correctamente!';}
+    try{localStorage.setItem(controlLayoutKey,JSON.stringify(controlLayout));status.textContent='¡Controles guardados correctamente!';edit.checked=false;controls.classList.remove('editing');}
     catch{status.textContent='No se pudieron guardar. Revisa el almacenamiento del navegador.';}
   });
   document.querySelector('#resetControls').addEventListener('click',()=>{
