@@ -188,8 +188,8 @@ function setupControlCustomization(){
   const updateSelected=()=>{const v=slot()[selected];document.querySelector('#hudSelectedName').textContent=nameMap[selected];document.querySelector('#hudSize').value=v.size;document.querySelector('#hudSizeValue').textContent=v.size+'%';document.querySelector('#hudOpacity').value=v.opacity;document.querySelector('#hudOpacityValue').textContent=v.opacity+'%';Object.entries(elements).forEach(([k,el])=>el.classList.toggle('hud-selected',k===selected));};
   const openSettings=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
   const closeSettings=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
-  const openHud=()=>{closeSettings();hud.classList.add('open');hud.setAttribute('aria-hidden','false');document.querySelector('#hudDesignNumber').textContent=activeSlot;controls.classList.add('hud-editing');applyLayout();};
-  const closeHud=()=>{hud.classList.remove('open');hud.setAttribute('aria-hidden','true');controls.classList.remove('hud-editing');drag=null;};
+  const openHud=()=>{closeSettings();editingControls=true;hud.classList.add('open');hud.setAttribute('aria-hidden','false');document.querySelector('#hudDesignNumber').textContent=activeSlot;controls.classList.add('hud-editing');applyLayout();};
+  const closeHud=()=>{hud.classList.remove('open');hud.setAttribute('aria-hidden','true');controls.classList.remove('hud-editing');editingControls=false;drag=null;};
   gear.addEventListener('click',openSettings);document.querySelector('#closeControlSettings').addEventListener('click',closeSettings);document.querySelector('#settingsDone').addEventListener('click',closeSettings);
   if(new URLSearchParams(location.search).get('settings')==='controls')openSettings();
   document.querySelectorAll('[data-settings-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-settings-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-settings-page]').forEach(x=>x.classList.toggle('active',x.dataset.settingsPage===btn.dataset.settingsTab));}));
@@ -215,7 +215,7 @@ function setupControlCustomization(){
     ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,e=>{if(drag?.id===e.pointerId)drag=null;}));
     el.addEventListener('click',e=>{if(hud.classList.contains('open')){e.preventDefault();e.stopPropagation();selected=key;updateSelected();}});
   });
-  document.querySelector('#resetHud').addEventListener('click',()=>{slot()[selected]={...defaults[selected]};applyLayout();});
+  document.querySelector('#resetHud').addEventListener('click',()=>{layouts[activeSlot]=structuredClone(defaults);applyLayout();});
   document.querySelector('#hudSave').addEventListener('click',()=>{try{localStorage.setItem(layoutKey,JSON.stringify(layouts));localStorage.setItem(controlLayoutKey,JSON.stringify(layouts[1]));document.querySelector('#settingsSaveStatus').textContent='Diseño HUD '+activeSlot+' guardado.';closeHud();}catch{document.querySelector('#settingsSaveStatus').textContent='No se pudo guardar el HUD.';}});
   applyLayout();
 }
@@ -236,7 +236,7 @@ function bindControls(){
   joystick.addEventListener('pointerup',resetJoy);joystick.addEventListener('pointercancel',resetJoy);
   function moveJoy(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=34,len=Math.hypot(dx,dy),scale=len>max?max/len:1;movement.x=dx*scale/max;movement.y=dy*scale/max;knob.style.transform=`translate(calc(-50% + ${dx*scale}px),calc(-50% + ${dy*scale}px))`;}
   const aimButton=document.querySelector('#aimButton');
-  const setAim=v=>{aiming=v;aimButton.classList.toggle('active',v);crosshair.classList.toggle('aiming',v);camera.fov=v?48:76;camera.updateProjectionMatrix();};
+  const setAim=v=>{aiming=v;aimButton.classList.toggle('active',v);crosshair.classList.toggle('aiming',v);camera.fov=v&&gameSettings.aimZoom!==false?48:76;camera.updateProjectionMatrix();};
   aimButton.addEventListener('pointerdown',e=>{if(editingControls)return;e.preventDefault();setAim(true);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>aimButton.addEventListener(ev,()=>setAim(false)));
   const fireButton=document.querySelector('#fireButton');
