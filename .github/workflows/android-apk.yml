@@ -1,0 +1,60 @@
+name: Build NEON STRIKE APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - 'index.html'
+      - 'training.html'
+      - 'script.js'
+      - 'training.js'
+      - '*.css'
+      - '*.glb'
+      - 'assets/**'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare offline game assets
+        run: |
+          mkdir -p android/app/src/main/assets/www/vendor android/app/src/main/assets/www/assets
+          cp index.html training.html script.js training.js style.css training.css kunoichi-light.glb kunoichi-idle-elite.glb android/app/src/main/assets/www/
+          cp -r assets/. android/app/src/main/assets/www/assets/
+          curl -L --fail 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js' -o android/app/src/main/assets/www/vendor/three.module.js
+          mkdir -p android/app/src/main/assets/www/vendor/addons/loaders
+          curl -L --fail 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js' -o android/app/src/main/assets/www/vendor/addons/loaders/GLTFLoader.js
+          curl -L --fail 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js' -o android/app/src/main/assets/www/vendor/addons/utils/BufferGeometryUtils.js
+          sed -i 's#https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js#./vendor/three.module.js#g; s#https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/#./vendor/addons/#g' android/app/src/main/assets/www/index.html android/app/src/main/assets/www/training.html
+          sed -i '/fonts.googleapis.com/d; /fonts.gstatic.com/d' android/app/src/main/assets/www/index.html
+          curl -L --fail 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125' -o android/app/src/main/assets/www/assets/mode-team.jpg
+          curl -L --fail 'https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg&h=810&w=1440' -o android/app/src/main/assets/www/assets/mode-solo.jpg
+          curl -L --fail 'https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png' -o android/app/src/main/assets/www/assets/mode-survival.png
+          curl -L --fail 'https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/' -o android/app/src/main/assets/www/assets/mode-training.jpg
+          sed -i 's#https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125#url("assets/mode-team.jpg")#g; s#https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg\&h=810\&w=1440#url("assets/mode-solo.jpg")#g; s#https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png#url("assets/mode-survival.png")#g; s#https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/#url("assets/mode-training.jpg")#g' android/app/src/main/assets/www/style.css
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle -p android assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-strike-android
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
