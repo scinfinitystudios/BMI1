@@ -95,3 +95,5 @@
  .hud-editor-hint{font-size:8px;max-width:94%;overflow:hidden}
  .hud-editor-tools{left:8px;right:8px;padding:11px 13px}
 }
+
+.hud-editor-tools{z-index:50}
