@@ -70,7 +70,7 @@ function init3D() {
   try {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(30,1,.1,40);
-    camera.position.set(0,2.05,6.45); camera.lookAt(0,1.48,0);
+    camera.position.set(0,2.0,8.0); camera.lookAt(0,1.25,0);
     renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     renderer.setSize(mount.clientWidth,mount.clientHeight);
@@ -99,7 +99,7 @@ function init3D() {
       if (!Number.isFinite(size.y) || size.y < 0.05) {
         throw new Error('El modelo no tiene dimensiones válidas.');
       }
-      const scale = 2.55 / size.y;
+      const scale = 1.65 / size.y;
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale, -bounds.min.y*scale-.04, -center.z*scale);
       model.traverse((child) => {
