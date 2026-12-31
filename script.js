@@ -5,7 +5,7 @@ const mount = document.querySelector('#operator3d');
 let scene, camera, renderer, operator, mixer, clock;
 let targetRotation = -0.12;
 let toastTimer;
-const defaultSettings = { graphics: 'medium', sensitivity: 5, uiSounds: true, reduceMotion: false };
+const defaultSettings = { graphics: 'medium', sensitivity: 5, uiSounds: true, reduceMotion: false, aimZoom: true };
 let settings = { ...defaultSettings };
 try { settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('neonStrikeSettings') || '{}') }; } catch {}
 function saveSettings() {
@@ -250,6 +250,7 @@ function openSettings() {
   document.querySelector('#rotationSensitivity').value = settings.sensitivity;
   document.querySelector('#uiSounds').checked = settings.uiSounds;
   document.querySelector('#reduceMotion').checked = settings.reduceMotion;
+  document.querySelector('#lobbyAimZoom').checked = settings.aimZoom !== false;
   updateSensitivityLabel();
   settingsOverlay.classList.add('open');
   settingsOverlay.setAttribute('aria-hidden','false');
@@ -267,6 +268,7 @@ document.querySelector('#graphicsQuality').addEventListener('change', e => { set
 document.querySelector('#rotationSensitivity').addEventListener('input', e => { settings.sensitivity=Number(e.target.value); updateSensitivityLabel(); saveSettings(); });
 document.querySelector('#uiSounds').addEventListener('change', e => { settings.uiSounds=e.target.checked; saveSettings(); });
 document.querySelector('#reduceMotion').addEventListener('change', e => { settings.reduceMotion=e.target.checked; saveSettings(); });
+document.querySelector('#lobbyAimZoom').addEventListener('change', e => { settings.aimZoom=e.target.checked; saveSettings(); });
 document.querySelector('#settingsClose').addEventListener('click', closeSettings);
 
 document.querySelector('#openControlEditor').addEventListener('click',()=>{window.location.href='training.html?settings=controls';});
