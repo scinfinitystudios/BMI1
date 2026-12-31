@@ -89,7 +89,7 @@ function init3D() {
     const label = document.querySelector('#operatorName');
     if (label) label.textContent = 'KUNOICHI';
 
-    const modelUrl = new URL('./kunoichi-light.glb', import.meta.url).href;
+    const modelUrl = new URL('./kunoichi-idle-elite.glb', import.meta.url).href;
     const loader = new GLTFLoader();
     loader.load(modelUrl, (gltf) => {
       const model = gltf.scene;
@@ -103,6 +103,14 @@ function init3D() {
         if (child.isMesh) { child.castShadow=true; child.receiveShadow=true; }
       });
       operator.add(model);
+      if (gltf.animations && gltf.animations.length) {
+        mixer = new THREE.AnimationMixer(model);
+        const idleClip = gltf.animations.find((clip) => clip.name === 'Idle_Elite') || gltf.animations[0];
+        mixer.clipAction(idleClip).reset().play();
+        console.info('NEON STRIKE: animación activa', idleClip.name, '·', idleClip.duration, 's');
+      } else {
+        console.warn('Kunoichi cargada, pero el GLB no contiene animaciones.');
+      }
       console.info('NEON STRIKE: Kunoichi cargada desde', modelUrl);
     }, (progress) => {
       if (progress.total) console.info('Kunoichi:',Math.round(progress.loaded/progress.total*100)+'%');
@@ -116,15 +124,10 @@ function init3D() {
     new ResizeObserver(resize).observe(mount);
     const animate=()=>{
       requestAnimationFrame(animate);
-      const t=clock.getElapsedTime();
-      // Idle procedural: Kunoichi permanece anclada en el mismo punto.
-      // Solo aplica balanceo y respiración muy sutiles al modelo completo.
-      operator.rotation.y += (targetRotation + Math.sin(t*0.42)*0.025 - operator.rotation.y)*0.035;
-      operator.position.set(0, -0.04 + Math.sin(t*1.35)*0.012, 0);
-      operator.rotation.x = Math.sin(t*0.7)*0.006;
-      operator.rotation.z = Math.sin(t*0.55)*0.004;
-      const breath = 1 + Math.sin(t*1.35)*0.0025;
-      operator.scale.set(1, breath, 1);
+      const delta=clock.getDelta();
+      // La animación esquelética Idle_Elite mueve el cuerpo del operador.
+      if (mixer) mixer.update(delta);
+      operator.rotation.y += (targetRotation - operator.rotation.y)*0.035;
       renderer.render(scene,camera);
     };
     animate();
