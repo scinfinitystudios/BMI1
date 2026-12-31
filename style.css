@@ -84,3 +84,21 @@
   .hero-actions{margin-top:8px}
   .mode-info small{display:none}
 }
+
+
+/* Operadora de lobby: asset vectorial del repositorio */
+#operator3d{display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+#operator3d .operator-art{
+  display:block;
+  width:auto;
+  height:112%;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(38,217,232,.14));
+  transform-origin:50% 65%;
+  transition:transform .35s ease;
+}
+@media(max-width:700px){
+  #operator3d .operator-art{height:112%;max-width:125%}
+}
