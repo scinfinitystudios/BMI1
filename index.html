@@ -73,7 +73,7 @@
       <div class="settings-group">
         <div class="settings-group-title"><b>CONTROLES</b><span>RESPUESTA DEL OPERADOR</span></div>
         <label class="setting-row range-row"><span><b>Sensibilidad de rotación</b><small id="sensitivityValue">Normal · 1.0×</small></span>
-          <input id="rotationSensitivity" type="range" min="1" max="10" value="5"></label><button class="control-editor-link" id="openControlEditor">⚙ PERSONALIZAR CONTROLES DEL JUEGO ↗</button>
+          <input id="rotationSensitivity" type="range" min="1" max="10" value="5"></label><button class="control-editor-link" id="openControlEditor">⚙ EDITOR CENTRAL DE CONTROLES ↗</button>
       </div>
       <div class="settings-group">
         <div class="settings-group-title"><b>INTERFAZ</b><span>PREFERENCIAS</span></div>
@@ -81,6 +81,23 @@
         <label class="setting-row"><span><b>Reducir animaciones</b><small>Reduce transiciones y efectos de movimiento.</small></span><input class="setting-toggle" id="reduceMotion" type="checkbox"></label>
       </div>
       <div class="settings-footer"><span id="settingsStatus">Los cambios se guardan automáticamente.</span><button class="primary-btn" id="settingsDone">GUARDAR Y CERRAR</button></div>
+    </div>
+  </section>
+  <section class="control-hub-overlay" id="controlHub" aria-hidden="true">
+    <div class="control-hub-panel" role="dialog" aria-modal="true" aria-labelledby="controlHubTitle">
+      <button class="settings-close" id="controlHubClose" aria-label="Cerrar">×</button>
+      <span class="eyebrow">NEON STRIKE · SISTEMA CENTRALIZADO</span>
+      <h2 id="controlHubTitle">EDITOR DE CONTROLES</h2>
+      <p class="settings-intro">Configura por separado la interfaz del Lobby y los controles de la partida. Los cambios se guardan en este dispositivo.</p>
+      <div class="control-hub-tabs"><button class="active" id="editLobbyTab">LOBBY</button><button id="editGameTab">PARTIDA</button></div>
+      <div id="lobbyEditorTools">
+        <label class="setting-row"><span><b>Elemento</b><small>Selecciona qué control quieres mover o redimensionar.</small></span><select id="lobbyControlTarget"><option value="quickPlay">Jugar ahora</option><option value="detailsButton">Ver operador</option><option value="profileButton">Perfil</option><option value="rotateLeft">Girar operador izquierda</option><option value="rotateRight">Girar operador derecha</option><option value="navItems">Botones de navegación</option><option value="modeCards">Tarjetas de modo</option></select></label>
+        <label class="edit-toggle"><input id="lobbyEditMode" type="checkbox"> ACTIVAR MODO DE EDICIÓN · ARRASTRA EL ELEMENTO</label>
+        <label class="size-setting">TAMAÑO DEL ELEMENTO <input id="lobbyControlSize" type="range" min="70" max="140" value="100"><b id="lobbyControlSizeValue">100%</b></label>
+        <div class="settings-actions"><button id="lobbyControlReset" class="back-button">RESTABLECER</button><button id="lobbyControlSave" class="start-button">GUARDAR CAMBIOS ✓</button></div>
+      </div>
+      <div id="gameEditorInfo" hidden><p>Los controles de movimiento, apuntar y disparar tienen su propio editor táctil, pero comparten el almacenamiento de preferencias de NEON STRIKE.</p><button class="start-button" id="openGameControls">ABRIR EDITOR DE PARTIDA →</button></div>
+      <small id="lobbyControlStatus">Selecciona un elemento y activa el modo de edición para moverlo.</small>
     </div>
   </section>
   <script type="module" src="script.js"></script>
