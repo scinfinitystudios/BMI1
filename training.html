@@ -46,7 +46,30 @@
         <button id="startButton" class="start-button">INICIAR ENTRENAMIENTO <span>→</span></button>
       </div>
     </div>
-    <div class="control-settings" id="controlSettingsPanel" aria-hidden="true"><div class="control-settings-card"><button class="panel-close" id="closeControlSettings" aria-label="Cerrar">×</button><span class="eyebrow">CONFIGURACIÓN DEL OPERADOR</span><h2>PERSONALIZAR CONTROLES</h2><p>Activa la edición y arrastra cada control por separado. Ajusta el tamaño de cada uno individualmente.</p><label class="edit-toggle"><input id="editControls" type="checkbox"> ACTIVAR MODO DE EDICIÓN</label><label class="size-setting">TAMAÑO DEL JOYSTICK <input id="sizeJoystick" type="range" min="60" max="160" value="100"><b id="sizeJoystickValue">100%</b></label><label class="size-setting">TAMAÑO DE APUNTAR <input id="sizeAim" type="range" min="60" max="160" value="100"><b id="sizeAimValue">100%</b></label><label class="size-setting">TAMAÑO DE DISPARAR <input id="sizeFire" type="range" min="60" max="160" value="100"><b id="sizeFireValue">100%</b></label><div class="settings-actions"><button id="resetControls" class="back-button">RESTABLECER</button><button id="saveControls" class="start-button">GUARDAR CONTROLES ✓</button></div><small id="controlSaveStatus">Los cambios se guardan en este dispositivo.</small></div></div>
+    <section class="control-settings" id="controlSettingsPanel" aria-hidden="true">
+      <div class="settings-screen">
+        <header class="settings-screen-head"><div><span class="eyebrow">NEON STRIKE · CONFIGURACIÓN</span><h2>AJUSTES</h2></div><button class="panel-close" id="closeControlSettings" aria-label="Cerrar">×</button></header>
+        <div class="settings-screen-body">
+          <nav class="settings-nav" aria-label="Categorías de ajustes">
+            <button class="settings-nav-btn active" data-settings-tab="basic">BÁSICO</button><button class="settings-nav-btn" data-settings-tab="sensitivity">SENSIBILIDAD</button><button class="settings-nav-btn" data-settings-tab="controls">CONTROLES</button><button class="settings-nav-btn" data-settings-tab="graphics">GRÁFICOS</button><button class="settings-nav-btn" data-settings-tab="audio">AUDIO</button>
+          </nav>
+          <div class="settings-content">
+            <section class="settings-page active" data-settings-page="basic"><h3>CONFIGURACIÓN BÁSICA</h3><label class="game-setting-row"><span><b>Sonidos de interfaz</b><small>Sonido al disparar y al interactuar.</small></span><input id="settingSounds" type="checkbox" class="setting-toggle"></label><label class="game-setting-row"><span><b>Reducir animaciones</b><small>Reduce los movimientos visuales.</small></span><input id="settingMotion" type="checkbox" class="setting-toggle"></label></section>
+            <section class="settings-page" data-settings-page="sensitivity"><h3>SENSIBILIDAD</h3><label class="game-setting-row stacked"><span><b>Sensibilidad general</b><output id="sensitivityOutput">5</output></span><input id="gameSensitivity" type="range" min="1" max="10" value="5"></label><p class="setting-note">Afecta la velocidad de giro al mirar durante el entrenamiento.</p></section>
+            <section class="settings-page" data-settings-page="controls"><h3>CONTROLES</h3><label class="game-setting-row"><span><b>Ayuda de apuntado</b><small>Activa el zoom mientras mantienes APUNTAR.</small></span><input id="settingAimZoom" type="checkbox" class="setting-toggle" checked></label><div class="hud-preview-row"><div><b>DISEÑO HUD</b><small>Personaliza la distribución de los controles táctiles.</small></div><button class="hud-customize-button" id="openHudEditor">PERSONALIZAR HUD ↗</button></div><div class="hud-layout-slots"><button class="hud-slot active" data-hud-slot="1">DISEÑO 1 <small>ACTIVO</small></button><button class="hud-slot" data-hud-slot="2">DISEÑO 2 <small>GUARDAR OTRO HUD</small></button></div></section>
+            <section class="settings-page" data-settings-page="graphics"><h3>GRÁFICOS</h3><label class="game-setting-row"><span><b>Calidad gráfica</b><small>Equilibra detalle y rendimiento.</small></span><select id="settingGraphics"><option value="low">BAJA</option><option value="medium">MEDIA</option><option value="high">ALTA</option></select></label></section>
+            <section class="settings-page" data-settings-page="audio"><h3>AUDIO</h3><label class="game-setting-row"><span><b>Efectos de interfaz</b><small>Activa o desactiva sonidos del juego.</small></span><input id="settingAudio" type="checkbox" class="setting-toggle"></label><p class="setting-note">El volumen general se añadirá cuando incorporemos música y efectos de ambiente.</p></section>
+          </div>
+        </div>
+        <footer class="settings-screen-footer"><small id="settingsSaveStatus">Los ajustes se guardan automáticamente.</small><button class="settings-done" id="settingsDone">LISTO</button></footer>
+      </div>
+    </section>
+    <section class="hud-editor" id="hudEditor" aria-hidden="true">
+      <div class="hud-editor-top"><button class="hud-editor-back" id="closeHudEditor">← VOLVER</button><div><b>PERSONALIZAR HUD</b><small>DISEÑO <span id="hudDesignNumber">1</span></small></div><button class="hud-editor-reset" id="resetHud">RESTABLECER</button></div>
+      <div class="hud-editor-hint">SELECCIONA UN CONTROL PARA EDITARLO · ARRASTRA PARA MOVER</div>
+      <div class="hud-editor-controls" id="hudEditorControls"></div>
+      <aside class="hud-editor-tools"><div class="hud-selected-name" id="hudSelectedName">JOYSTICK</div><label>TAMAÑO <output id="hudSizeValue">100%</output><input id="hudSize" type="range" min="50" max="160" value="100"></label><label>TRANSPARENCIA <output id="hudOpacityValue">100%</output><input id="hudOpacity" type="range" min="20" max="100" value="100"></label><div class="hud-editor-actions"><button id="hudCancel">CANCELAR</button><button id="hudSave">GUARDAR</button></div></aside>
+    </section>
     <div class="result-overlay" id="resultOverlay">
       <div class="result-card">
         <span class="eyebrow">INFORME DE RENDIMIENTO</span>
