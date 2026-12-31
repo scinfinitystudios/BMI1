@@ -218,14 +218,14 @@ document.querySelectorAll('.mode-card').forEach(card=>card.addEventListener('cli
   selectedMode=card.dataset.mode;
   document.querySelectorAll('.mode-card').forEach(c=>{c.classList.remove('selected');c.querySelector('.mode-check')?.remove()});
   card.classList.add('selected');const check=document.createElement('span');check.className='mode-check';check.textContent='✓';card.append(check);
-  document.querySelector('.mode-count').textContent=card.dataset.mode==='Combate por equipos'?'01 — 03':'02 — 03';
+  document.querySelector('.mode-count').textContent=String([...document.querySelectorAll('.mode-card')].indexOf(card)+1).padStart(2,'0')+' — 04';
 }));
 const modal=document.querySelector('#modal');
-function openModal(){document.querySelector('#modalText').textContent='Modo seleccionado: '+selectedMode+'.';modal.classList.add('open')}
+function openModal(){document.querySelector('#modalText').textContent='Modo seleccionado: '+selectedMode+'.';document.querySelector('#confirmPlay').textContent=selectedMode==='Campo de entrenamiento'?'INICIAR ENTRENAMIENTO':'CONFIRMAR';modal.classList.add('open')}
 document.querySelector('#quickPlay').addEventListener('click',openModal);
 document.querySelector('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));
 document.querySelector('#cancelModal').addEventListener('click',()=>modal.classList.remove('open'));
-document.querySelector('#confirmPlay').addEventListener('click',()=>{modal.classList.remove('open');window.location.href='training.html';});
+document.querySelector('#confirmPlay').addEventListener('click',()=>{modal.classList.remove('open');if(selectedMode==='Campo de entrenamiento'){window.location.href='training.html';}else{notify('Este modo estará disponible próximamente.');}});
 document.querySelector('#detailsButton').addEventListener('click',()=>notify('Operador KUNOICHI · Clase de asalto'));
 document.querySelector('#profileButton').addEventListener('click',()=>notify('Perfil de RECRUIT_01 · Nivel 12'));
 document.querySelector('.plus').addEventListener('click',()=>notify('La tienda de créditos estará disponible próximamente.'));
