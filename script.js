@@ -119,13 +119,5 @@ document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('clic
 document.querySelector('#rotateLeft').addEventListener('click',()=>{targetRotation-=.7});
 document.querySelector('#rotateRight').addEventListener('click',()=>{targetRotation+=.7});
 document.querySelector('#modal').addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-// Operadora visual del lobby: ilustración original guardada en el repositorio.
-const operatorArt = document.createElement('img');
-operatorArt.src = 'assets/operator-raven.svg';
-operatorArt.alt = 'Operadora táctica Raven, diseño original de NEON STRIKE';
-operatorArt.className = 'operator-art';
-mount.replaceChildren(operatorArt);
-const applyOperatorRotation = () => { operatorArt.style.transform = 'scale(1.08) rotateY(' + (targetRotation * 18) + 'deg)'; };
-applyOperatorRotation();
-document.querySelector('#rotateLeft').addEventListener('click', applyOperatorRotation);
-document.querySelector('#rotateRight').addEventListener('click', applyOperatorRotation);
+// Renderizar el operador como modelo 3D procedural de Three.js.
+init3D();
