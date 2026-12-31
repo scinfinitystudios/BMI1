@@ -68,8 +68,8 @@ function init3D() {
   if (!mount || !window.WebGLRenderingContext) return;
   try {
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(34,1,.1,40);
-    camera.position.set(0,2.1,7.4); camera.lookAt(0,1.55,0);
+    camera = new THREE.PerspectiveCamera(30,1,.1,40);
+    camera.position.set(0,2.05,6.45); camera.lookAt(0,1.48,0);
     renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     renderer.setSize(mount.clientWidth,mount.clientHeight);
@@ -81,7 +81,7 @@ function init3D() {
     const key=new THREE.DirectionalLight(0xe3f6ff,3.2); key.position.set(3,5,5); scene.add(key);
     const rim=new THREE.PointLight(0x19d7eb,22,8); rim.position.set(-2,2.7,-2); scene.add(rim);
     const warm=new THREE.PointLight(0xff673e,8,6); warm.position.set(2,1,2); scene.add(warm);
-    operator=buildOperator(); scene.add(operator);
+    operator=buildOperator(); operator.scale.setScalar(1.12); scene.add(operator);
     clock=new THREE.Clock();
     const resize=()=>{if(!renderer)return;const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
     new ResizeObserver(resize).observe(mount);
