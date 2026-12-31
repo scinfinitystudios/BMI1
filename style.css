@@ -300,3 +300,29 @@ footer{
   .mode-art{background-size:cover}
   .art-team,.art-solo,.art-survival{background-position:center 48%}
 }
+
+
+/* --- Functional settings panel --- */
+.settings-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,7,13,.82);backdrop-filter:blur(9px)}
+.settings-overlay.open{display:flex}
+.settings-panel{position:relative;width:min(560px,100%);max-height:min(88vh,760px);overflow:auto;padding:clamp(20px,4vw,34px);background:linear-gradient(145deg,#142437,#09121e 72%);border:1px solid rgba(53,211,226,.34);box-shadow:0 24px 90px rgba(0,0,0,.58),inset 0 0 40px rgba(30,151,173,.045)}
+.settings-panel h2{font:900 42px/.95 var(--display);letter-spacing:1px;margin:12px 0 5px}
+.settings-intro{color:#93a7ba;font-size:14px;margin:0 0 22px}
+.settings-close{position:absolute;right:17px;top:12px;width:34px;height:34px;background:#1a2d40;border:1px solid #38566c;color:#dffaff;font-size:25px}
+.settings-group{border-top:1px solid rgba(145,173,205,.15);padding:17px 0 5px;margin-top:12px}
+.settings-group-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.settings-group-title b{font:800 16px var(--display);letter-spacing:1.4px;color:var(--cyan)}
+.settings-group-title span{font-size:9px;letter-spacing:1.2px;color:#71879d}
+.setting-row{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid rgba(145,173,205,.08);padding:10px 0}
+.setting-row span{min-width:0}
+.setting-row b,.setting-row small{display:block}
+.setting-row b{font:700 15px var(--display);letter-spacing:.3px}
+.setting-row small{font-size:11px;color:#8397aa;margin-top:2px}
+.setting-row select{max-width:190px;background:#101e2d;color:#eaf7fc;border:1px solid #3b586e;padding:9px;font:600 12px var(--font)}
+.range-row input{width:145px;accent-color:var(--cyan)}
+.setting-toggle{width:20px;height:20px;accent-color:var(--cyan);flex:none}
+.settings-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}
+.settings-footer span{font-size:10px;color:#8196a9}
+.settings-footer .primary-btn{height:40px;min-width:150px;font-size:12px}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+@media(max-width:700px){.settings-overlay{padding:10px}.settings-panel{max-height:92vh;padding:22px 17px}.settings-panel h2{font-size:36px}.settings-footer{align-items:stretch;flex-direction:column}.settings-footer .primary-btn{width:100%}.settings-group-title span{font-size:8px}.setting-row small{max-width:220px}}
