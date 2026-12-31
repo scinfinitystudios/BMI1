@@ -11,8 +11,6 @@ try { settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('neonS
 function saveSettings() {
   localStorage.setItem('neonStrikeSettings', JSON.stringify(settings));
   applySettings();
-// Mantener la escala y posición configuradas sin alterar el flujo del Lobby.
-document.querySelectorAll('.lobby-edit-target').forEach(el=>{el.style.transform='var(--lobby-control-transform)';});
   const status = document.querySelector('#settingsStatus');
   if (status) status.textContent = 'Preferencias guardadas en este dispositivo.';
 }
@@ -265,53 +263,7 @@ document.querySelector('#uiSounds').addEventListener('change', e => { settings.u
 document.querySelector('#reduceMotion').addEventListener('change', e => { settings.reduceMotion=e.target.checked; saveSettings(); });
 document.querySelector('#settingsClose').addEventListener('click', closeSettings);
 
-const controlHub=document.querySelector('#controlHub');
-const lobbyLayoutKey='neonStrikeLobbyControlLayout';
-const lobbyDefaults={quickPlay:{x:0,y:0,size:100},detailsButton:{x:0,y:0,size:100},profileButton:{x:0,y:0,size:100},rotateLeft:{x:0,y:0,size:100},rotateRight:{x:0,y:0,size:100},navItems:{x:0,y:0,size:100},modeCards:{x:0,y:0,size:100}};
-let lobbyControlLayout=JSON.parse(JSON.stringify(lobbyDefaults));
-try{lobbyControlLayout={...lobbyControlLayout,...JSON.parse(localStorage.getItem(lobbyLayoutKey)||'{}')};}catch{}
-const lobbyTargets={quickPlay:()=>[document.querySelector('#quickPlay')],detailsButton:()=>[document.querySelector('#detailsButton')],profileButton:()=>[document.querySelector('#profileButton')],rotateLeft:()=>[document.querySelector('#rotateLeft')],rotateRight:()=>[document.querySelector('#rotateRight')],navItems:()=>[...document.querySelectorAll('.sidebar .nav-item:not(.settings)')],modeCards:()=>[...document.querySelectorAll('.mode-card')]};
-const lobbyTarget=document.querySelector('#lobbyControlTarget'),lobbySize=document.querySelector('#lobbyControlSize'),lobbySizeValue=document.querySelector('#lobbyControlSizeValue'),lobbyEdit=document.querySelector('#lobbyEditMode'),lobbyStatus=document.querySelector('#lobbyControlStatus');
-let lobbyEditing=false,dragState=null;
-function applyLobbyControlLayout(){
-  Object.entries(lobbyTargets).forEach(([key,get])=>get().forEach(el=>{if(!el)return;const v=lobbyControlLayout[key]||lobbyDefaults[key];el.style.setProperty('--lobby-control-transform',`translate(${v.x}px,${v.y}px) scale(${v.size/100})`);el.classList.add('lobby-edit-target');}));
-}
-function setLobbyTarget(){
-  const key=lobbyTarget.value,v=lobbyControlLayout[key]||lobbyDefaults[key];lobbySize.value=v.size;lobbySizeValue.textContent=v.size+'%';
-  document.querySelectorAll('.lobby-edit-target').forEach(el=>el.classList.remove('lobby-edit-selected'));
-  lobbyTargets[key]().forEach(el=>el?.classList.add('lobby-edit-selected'));
-}
-function openControlHub(){controlHub.classList.add('open');controlHub.setAttribute('aria-hidden','false');document.querySelector('#lobbyEditorTools').hidden=false;document.querySelector('#gameEditorInfo').hidden=true;document.querySelector('#editLobbyTab').classList.add('active');document.querySelector('#editGameTab').classList.remove('active');setLobbyTarget();}
-function closeControlHub(){controlHub.classList.remove('open');controlHub.setAttribute('aria-hidden','true');lobbyEdit.checked=false;setLobbyEditing(false);}
-function setLobbyEditing(on){lobbyEditing=on;document.body.classList.toggle('lobby-controls-editing',on);if(!on)dragState=null;lobbyStatus.textContent=on?'Arrastra el elemento seleccionado. Puedes cambiar de elemento desde la lista.':'Selecciona un elemento y activa el modo de edición para moverlo.';}
-document.querySelector('#openControlEditor').addEventListener('click',openControlHub);
-document.querySelector('#controlHubClose').addEventListener('click',closeControlHub);
-controlHub.addEventListener('click',e=>{if(e.target===controlHub)closeControlHub();});
-document.querySelector('#editLobbyTab').addEventListener('click',()=>{document.querySelector('#lobbyEditorTools').hidden=false;document.querySelector('#gameEditorInfo').hidden=true;document.querySelector('#editLobbyTab').classList.add('active');document.querySelector('#editGameTab').classList.remove('active');});
-document.querySelector('#editGameTab').addEventListener('click',()=>{document.querySelector('#lobbyEditorTools').hidden=true;document.querySelector('#gameEditorInfo').hidden=false;document.querySelector('#editGameTab').classList.add('active');document.querySelector('#editLobbyTab').classList.remove('active');setLobbyEditing(false);lobbyEdit.checked=false;});
-document.querySelector('#openGameControls').addEventListener('click',()=>{window.location.href='training.html?settings=controls';});
-lobbyTarget.addEventListener('change',setLobbyTarget);
-lobbySize.addEventListener('input',()=>{lobbyControlLayout[lobbyTarget.value].size=Number(lobbySize.value);lobbySizeValue.textContent=lobbySize.value+'%';applyLobbyControlLayout();setLobbyTarget();});
-lobbyEdit.addEventListener('change',()=>setLobbyEditing(lobbyEdit.checked));
-document.addEventListener('pointerdown',e=>{
- if(!lobbyEditing||!controlHub.classList.contains('open'))return;
- const key=lobbyTarget.value,els=lobbyTargets[key]();
- const el=els.find(node=>node===e.target||node.contains(e.target));
- if(!el)return;
- e.preventDefault();e.stopPropagation();const v=lobbyControlLayout[key];
- dragState={id:e.pointerId,key,startX:e.clientX,startY:e.clientY,x:v.x,y:v.y,el};
- try{el.setPointerCapture(e.pointerId);}catch{}
-},true);
-document.addEventListener('pointermove',e=>{
- if(!dragState||dragState.id!==e.pointerId)return;
- const key=dragState.key,v=lobbyControlLayout[key];v.x=dragState.x+e.clientX-dragState.startX;v.y=dragState.y+e.clientY-dragState.startY;applyLobbyControlLayout();
-},true);
-document.addEventListener('pointerup',e=>{if(dragState?.id===e.pointerId)dragState=null;},true);
-document.querySelector('#lobbyControlSave').addEventListener('click',()=>{try{localStorage.setItem(lobbyLayoutKey,JSON.stringify(lobbyControlLayout));lobbyStatus.textContent='Distribución del Lobby guardada correctamente.';lobbyEdit.checked=false;setLobbyEditing(false);}catch{lobbyStatus.textContent='No se pudo guardar la configuración.';}});
-document.querySelector('#lobbyControlReset').addEventListener('click',()=>{lobbyControlLayout=JSON.parse(JSON.stringify(lobbyDefaults));applyLobbyControlLayout();setLobbyTarget();lobbyStatus.textContent='Distribución original restaurada. Pulsa Guardar para conservarla.';});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&controlHub.classList.contains('open'))closeControlHub();});
-applyLobbyControlLayout();setLobbyTarget();
-
+document.querySelector('#openControlEditor').addEventListener('click',()=>{window.location.href='training.html?settings=controls';});
 document.querySelector('#settingsDone').addEventListener('click', closeSettings);
 settingsOverlay.addEventListener('click', e => { if (e.target===settingsOverlay) closeSettings(); });
 document.addEventListener('keydown', e => { if (e.key==='Escape' && settingsOverlay.classList.contains('open')) closeSettings(); });
