@@ -330,3 +330,5 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scro
 @media(max-width:700px){.sidebar .settings{display:flex;}}
 
 .control-editor-link{margin:10px 0 0 auto;padding:9px 12px;border:1px solid rgba(38,217,232,.35);background:rgba(38,217,232,.07);color:#8cecf3;font:700 11px var(--display);letter-spacing:1px;cursor:pointer}.control-editor-link:hover{border-color:var(--cyan);background:rgba(38,217,232,.14)}
+
+.art-training{background-image:url("https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/");background-position:center 48%;background-size:cover;background-repeat:no-repeat}
