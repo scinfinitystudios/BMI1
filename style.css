@@ -267,3 +267,36 @@ footer{
     background:rgba(12,22,34,.48);
   }
 }
+
+
+/* --- Mode cards v0.4: battlefield image artwork --- */
+.mode-art{
+  background-size:cover;
+  background-position:center;
+  filter:saturate(.88) contrast(1.08);
+  transform:scale(1.01);
+}
+.art-team{
+  background-image:url("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125");
+  background-position:center 48%;
+}
+.art-solo{
+  background-image:url("https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg&h=810&w=1440");
+  background-position:center 48%;
+}
+.art-survival{
+  background-image:url("https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png");
+  background-position:center 52%;
+}
+.mode-card:after{
+  background:
+    linear-gradient(0deg,rgba(4,9,16,.98) 0%,rgba(4,9,16,.68) 38%,rgba(4,9,16,.08) 100%),
+    linear-gradient(90deg,rgba(4,9,16,.2),transparent 70%);
+}
+.mode-card:hover .mode-art{
+  filter:saturate(1.04) contrast(1.1);
+}
+@media(max-width:700px){
+  .mode-art{background-size:cover}
+  .art-team,.art-solo,.art-survival{background-position:center 48%}
+}
