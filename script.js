@@ -4,7 +4,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const mount = document.querySelector('#operator3d');
 let scene, camera, renderer, operator, mixer, clock;
 let targetRotation = -0.12;
-let idleTime = 0;
 let toastTimer;
 
 function material(color, roughness=.72, metalness=.12) {
@@ -169,13 +168,6 @@ function init3D() {
     const animate=()=>{
       requestAnimationFrame(animate);
       const delta=clock.getDelta();
-      // Idle de exhibición: movimiento sutil de todo el modelo, sin deformar la malla.
-      idleTime += delta;
-      if (mixer) mixer.update(delta);
-      operator.position.y = Math.sin(idleTime * 2.0) * 0.065;
-      operator.rotation.z = Math.sin(idleTime * 1.35) * 0.022;
-      const breathing = 1 + Math.sin(idleTime * 2.4) * 0.012;
-      operator.scale.set(breathing, breathing, breathing);
       operator.rotation.y += (targetRotation - operator.rotation.y)*0.035;
       renderer.render(scene,camera);
     };
