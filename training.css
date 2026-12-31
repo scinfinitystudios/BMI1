@@ -29,3 +29,11 @@
 .mobile-controls.editing{outline:0}
 .mobile-controls.editing .joystick,.mobile-controls.editing .aim-button,.mobile-controls.editing .fire-button{outline:2px dashed var(--orange);cursor:move;box-shadow:0 0 0 5px rgba(255,112,71,.12)}
 .mobile-controls.editing .joystick-knob{pointer-events:none}
+
+/* FIX: mantener visible la capa de controles táctiles en móviles */
+@media (pointer:coarse), (max-width:800px){
+  .mobile-controls{display:flex;position:absolute;inset:0;height:auto;padding:0;align-items:initial;justify-content:initial;pointer-events:none}
+  .mobile-controls .joystick,
+  .mobile-controls .aim-button,
+  .mobile-controls .fire-button{pointer-events:auto}
+}
