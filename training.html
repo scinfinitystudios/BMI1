@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <title>Campo de entrenamiento | NEON STRIKE</title>
+  <link rel="stylesheet" href="training.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body class="training-page">
+  <main id="gameRoot">
+    <div id="gameView" aria-label="Campo de entrenamiento 3D"></div>
+    <div class="scanlines"></div>
+    <header class="hud-top">
+      <a class="back-button" href="index.html">← LOBBY</a>
+      <div class="hud-title"><span class="live-dot"></span> CAMPO DE ENTRENAMIENTO</div>
+      <div class="hud-timer" id="timer">01:30</div>
+    </header>
+    <section class="hud-stats">
+      <div><small>PUNTUACIÓN</small><b id="score">0000</b></div>
+      <div><small>IMPACTOS</small><b id="hits">00</b></div>
+      <div><small>OBJETIVOS</small><b id="targetsLeft">05</b></div>
+    </section>
+    <div class="crosshair" id="crosshair"><i></i><b></b></div>
+    <div class="hit-marker" id="hitMarker">✕</div>
+    <div class="toast" id="toast">¡OBJETIVO ALCANZADO!</div>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="joystick" id="joystick"><div class="joystick-knob" id="joystickKnob"></div></div>
+      <div class="action-controls">
+        <button class="aim-button" id="aimButton" aria-label="Apuntar">⌖<small>APUNTAR</small></button>
+        <button class="fire-button" id="fireButton" aria-label="Disparar"><span>＋</span><small>DISPARAR</small></button>
+      </div>
+    </div>
+    <div class="desktop-help" id="desktopHelp">WASD MOVER · RATÓN MIRAR · CLIC DISPARAR · ESC LIBERAR</div>
+    <div class="intro-overlay" id="introOverlay">
+      <div class="intro-card">
+        <span class="eyebrow">PROTOCOLO DE INSTRUCCIÓN · 001</span>
+        <h1>CAMPO DE<br><em>ENTRENAMIENTO</em></h1>
+        <p>Practica tu puntería y familiarízate con los controles antes del despliegue.</p>
+        <div class="instruction-grid">
+          <span><b>01</b> Localiza los drones de práctica.</span>
+          <span><b>02</b> Apunta al centro y dispara.</span>
+          <span><b>03</b> Consigue la mayor puntuación en 90 segundos.</span>
+        </div>
+        <button id="startButton" class="start-button">INICIAR ENTRENAMIENTO <span>→</span></button>
+      </div>
+    </div>
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-card">
+        <span class="eyebrow">INFORME DE RENDIMIENTO</span>
+        <h2>ENTRENAMIENTO<br><em>COMPLETADO</em></h2>
+        <div class="result-score"><small>PUNTUACIÓN FINAL</small><b id="finalScore">0000</b></div>
+        <p id="resultSummary">Buen trabajo, operador.</p>
+        <div class="result-actions"><button id="retryButton" class="start-button">REPETIR <span>↻</span></button><a class="back-button" href="index.html">VOLVER AL LOBBY</a></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="training.js"></script>
+</body>
+</html>
