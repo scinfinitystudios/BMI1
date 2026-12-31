@@ -5,6 +5,38 @@ const mount = document.querySelector('#operator3d');
 let scene, camera, renderer, operator, mixer, clock;
 let targetRotation = -0.12;
 let toastTimer;
+const defaultSettings = { graphics: 'medium', sensitivity: 5, uiSounds: true, reduceMotion: false };
+let settings = { ...defaultSettings };
+try { settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('neonStrikeSettings') || '{}') }; } catch {}
+function saveSettings() {
+  localStorage.setItem('neonStrikeSettings', JSON.stringify(settings));
+  applySettings();
+  const status = document.querySelector('#settingsStatus');
+  if (status) status.textContent = 'Preferencias guardadas en este dispositivo.';
+}
+function applySettings() {
+  const ratios = { low: 0.85, medium: 1.25, high: 1.8 };
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, ratios[settings.graphics] || 1.25));
+    if (mount) renderer.setSize(mount.clientWidth, mount.clientHeight);
+  }
+  document.body.classList.toggle('reduce-motion', !!settings.reduceMotion);
+}
+function playUiTone() {
+  if (!settings.uiSounds) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = 620;
+    gain.gain.setValueAtTime(0.035, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.075);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.08);
+    osc.onended = () => ctx.close();
+  } catch {}
+}
 
 function material(color, roughness=.72, metalness=.12) {
   return new THREE.MeshStandardMaterial({color, roughness, metalness});
@@ -72,7 +104,7 @@ function init3D() {
     camera = new THREE.PerspectiveCamera(35,1,.1,40);
     camera.position.set(0,1.85,5.2); camera.lookAt(0,1.25,0);
     renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,({low:.85,medium:1.25,high:1.8}[settings.graphics]||1.25)));
     renderer.setSize(mount.clientWidth,mount.clientHeight);
     renderer.outputColorSpace=THREE.SRGBColorSpace;
     renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -178,7 +210,7 @@ function init3D() {
   }
 }
 function notify(message) {
-  const el=document.querySelector('#toast'); el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+  playUiTone(); const el=document.querySelector('#toast'); el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 }
 let selectedMode='Combate por equipos';
 document.querySelectorAll('.mode-card').forEach(card=>card.addEventListener('click',()=>{
@@ -199,13 +231,41 @@ document.querySelector('#profileButton').addEventListener('click',()=>notify('Pe
 document.querySelector('.plus').addEventListener('click',()=>notify('La tienda de créditos estará disponible próximamente.'));
 document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
   const page=item.dataset.page;
-  if(page==='inicio'){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));item.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(page==='inicio'){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));item.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});return;} if(page==='ajustes'){openSettings();return;}
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));item.classList.add('active');
   const names={operadores:'Operadores',arsenal:'Arsenal',pase:'Pase de batalla',tienda:'Tienda',ajustes:'Ajustes'};
   notify(names[page]+' · Sección en desarrollo');
 }));
-document.querySelector('#rotateLeft').addEventListener('click',()=>{targetRotation-=.7});
-document.querySelector('#rotateRight').addEventListener('click',()=>{targetRotation+=.7});
+document.querySelector('#rotateLeft').addEventListener('click',()=>{targetRotation-=.14 + settings.sensitivity*.112; playUiTone()});
+document.querySelector('#rotateRight').addEventListener('click',()=>{targetRotation+=.14 + settings.sensitivity*.112; playUiTone()});
+const settingsOverlay = document.querySelector('#settingsOverlay');
+function openSettings() {
+  document.querySelector('#graphicsQuality').value = settings.graphics;
+  document.querySelector('#rotationSensitivity').value = settings.sensitivity;
+  document.querySelector('#uiSounds').checked = settings.uiSounds;
+  document.querySelector('#reduceMotion').checked = settings.reduceMotion;
+  updateSensitivityLabel();
+  settingsOverlay.classList.add('open');
+  settingsOverlay.setAttribute('aria-hidden','false');
+  document.querySelector('#settingsClose').focus();
+}
+function closeSettings() {
+  settingsOverlay.classList.remove('open');
+  settingsOverlay.setAttribute('aria-hidden','true');
+}
+function updateSensitivityLabel() {
+  const value = Number(document.querySelector('#rotationSensitivity').value);
+  document.querySelector('#sensitivityValue').textContent = (value < 4 ? 'Baja' : value > 7 ? 'Alta' : 'Normal') + ' · ' + (value/5).toFixed(1) + '×';
+}
+document.querySelector('#graphicsQuality').addEventListener('change', e => { settings.graphics=e.target.value; saveSettings(); });
+document.querySelector('#rotationSensitivity').addEventListener('input', e => { settings.sensitivity=Number(e.target.value); updateSensitivityLabel(); saveSettings(); });
+document.querySelector('#uiSounds').addEventListener('change', e => { settings.uiSounds=e.target.checked; saveSettings(); });
+document.querySelector('#reduceMotion').addEventListener('change', e => { settings.reduceMotion=e.target.checked; saveSettings(); });
+document.querySelector('#settingsClose').addEventListener('click', closeSettings);
+document.querySelector('#settingsDone').addEventListener('click', closeSettings);
+settingsOverlay.addEventListener('click', e => { if (e.target===settingsOverlay) closeSettings(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape' && settingsOverlay.classList.contains('open')) closeSettings(); });
+applySettings();
 document.querySelector('#modal').addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 // Renderizar el operador como modelo 3D procedural de Three.js.
 init3D();
