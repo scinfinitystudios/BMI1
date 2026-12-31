@@ -36,7 +36,20 @@ jobs:
           curl -L --fail 'https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg&h=810&w=1440' -o android/app/src/main/assets/www/assets/mode-solo.jpg
           curl -L --fail 'https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png' -o android/app/src/main/assets/www/assets/mode-survival.png
           curl -L --fail 'https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/' -o android/app/src/main/assets/www/assets/mode-training.jpg
-          sed -i 's#https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125#url("assets/mode-team.jpg")#g; s#https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg\&h=810\&w=1440#url("assets/mode-solo.jpg")#g; s#https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png#url("assets/mode-survival.png")#g; s#https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/#url("assets/mode-training.jpg")#g' android/app/src/main/assets/www/style.css
+          python3 - <<'PY'
+          from pathlib import Path
+          css = Path('android/app/src/main/assets/www/style.css')
+          data = css.read_text()
+          replacements = {
+              'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2023420/ss_50fa434e0ed4f94e224b22d7fcdf35ab3ca4b9ed.1920x1080.jpg?t=1717066125': 'assets/mode-team.jpg',
+              'https://vulcan.dl.playstation.net/ap/rnd/202503/2509/47fa8ebb3d7b2bcaa21289091b912d47f06769e977495117.jpg?format=jpg&h=810&w=1440': 'assets/mode-solo.jpg',
+              'https://cdn.mos.cms.futurecdn.net/PzMH9PpYS5ZpdpbZe8euVE-1200-80.png': 'assets/mode-survival.png',
+              'https://images.steamusercontent.com/ugc/2285080441386545466/5E59FCAA4B040486074FE2D26C0046A0F19602DE/': 'assets/mode-training.jpg',
+          }
+          for old, new in replacements.items():
+              data = data.replace(old, new)
+          css.write_text(data)
+          PY
 
       - name: Set up Java
         uses: actions/setup-java@v4
