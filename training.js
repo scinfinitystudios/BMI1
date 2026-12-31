@@ -182,6 +182,7 @@ function setupControlCustomization(){
   const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
   const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');edit.checked=false;editingControls=false;controls.classList.remove('editing');};
   gear.addEventListener('click',open);
+  if(new URLSearchParams(location.search).get('settings')==='controls')open();
   document.querySelector('#closeControlSettings').addEventListener('click',close);
   panel.addEventListener('click',e=>{if(e.target===panel)close();});
   edit.addEventListener('change',()=>{editingControls=edit.checked;controls.classList.toggle('editing',edit.checked);if(edit.checked){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');status.textContent='Arrastra el joystick y los botones. Abre la tuerca para guardar.';}else{panel.classList.add('open');panel.setAttribute('aria-hidden','false');}});
