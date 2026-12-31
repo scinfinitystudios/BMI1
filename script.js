@@ -82,42 +82,44 @@ function init3D() {
     const key=new THREE.DirectionalLight(0xe3f6ff,3.2); key.position.set(3,5,5); scene.add(key);
     const rim=new THREE.PointLight(0x19d7eb,22,8); rim.position.set(-2,2.7,-2); scene.add(rim);
     const warm=new THREE.PointLight(0xff673e,8,6); warm.position.set(2,1,2); scene.add(warm);
-    // Respaldo inmediato: se sustituye cuando el GLB termina de cargar.
-    operator=buildOperator(); operator.scale.setScalar(1.12); scene.add(operator);
+
+    // No mostrar RAVEN como sustituto: el visor espera el modelo GLB real.
+    operator = new THREE.Group();
+    scene.add(operator);
+    const label = document.querySelector('#operatorName');
+    if (label) label.textContent = 'KUNOICHI';
+
+    const modelUrl = new URL('./kunoichi-light.glb', import.meta.url).href;
     const loader = new GLTFLoader();
-    loader.load('./kunoichi-light.glb', (gltf) => {
+    loader.load(modelUrl, (gltf) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);
       const size = bounds.getSize(new THREE.Vector3());
       const center = bounds.getCenter(new THREE.Vector3());
-      const height = Math.max(size.y, 0.01);
-      const scale = 2.55 / height;
+      const scale = 2.55 / Math.max(size.y, 0.01);
       model.scale.setScalar(scale);
-      model.position.set(-center.x * scale, -bounds.min.y * scale - 0.04, -center.z * scale);
+      model.position.set(-center.x*scale, -bounds.min.y*scale-.04, -center.z*scale);
       model.traverse((child) => {
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-          if (child.material) child.material.side = THREE.FrontSide;
-        }
+        if (child.isMesh) { child.castShadow=true; child.receiveShadow=true; }
       });
-      const loadedOperator = new THREE.Group();
-      loadedOperator.add(model);
-      scene.remove(operator);
-      operator = loadedOperator;
-      scene.add(operator);
-      const label = document.querySelector('#operatorName');
-      if (label) label.textContent = 'KUNOICHI';
-      console.info('NEON STRIKE: modelo Kunoichi GLB cargado.');
-    }, undefined, (error) => {
-      console.warn('No se pudo cargar ./kunoichi-light.glb; se mantiene el operador de respaldo.', error);
+      operator.add(model);
+      console.info('NEON STRIKE: Kunoichi cargada desde', modelUrl);
+    }, (progress) => {
+      if (progress.total) console.info('Kunoichi:',Math.round(progress.loaded/progress.total*100)+'%');
+    }, (error) => {
+      if (label) label.textContent = 'KUNOICHI · ERROR DE CARGA';
+      console.error('Error cargando Kunoichi:',modelUrl,error);
     });
+
     clock=new THREE.Clock();
     const resize=()=>{if(!renderer)return;const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
     new ResizeObserver(resize).observe(mount);
-    const animate=()=>{requestAnimationFrame(animate);const t=clock.getElapsedTime();operator.rotation.y += (targetRotation-operator.rotation.y)*.035;operator.position.y=-.04+Math.sin(t*1.15)*.025;renderer.render(scene,camera)};
+    const animate=()=>{requestAnimationFrame(animate);const t=clock.getElapsedTime();operator.rotation.y+=(targetRotation-operator.rotation.y)*.035;operator.position.y=-.04+Math.sin(t*1.15)*.025;renderer.render(scene,camera)};
     animate();
-  } catch (e) { mount.innerHTML='<div class="fallback-operator">NS</div>'; }
+  } catch (e) {
+    console.error('No se pudo iniciar el visor 3D:',e);
+    mount.innerHTML='<div class="fallback-operator">NS</div>';
+  }
 }
 function notify(message) {
   const el=document.querySelector('#toast'); el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
@@ -136,7 +138,7 @@ document.querySelector('#quickPlay').addEventListener('click',openModal);
 document.querySelector('#closeModal').addEventListener('click',()=>modal.classList.remove('open'));
 document.querySelector('#cancelModal').addEventListener('click',()=>modal.classList.remove('open'));
 document.querySelector('#confirmPlay').addEventListener('click',()=>{modal.classList.remove('open');notify('Buscando escuadrón para '+selectedMode+'…');});
-document.querySelector('#detailsButton').addEventListener('click',()=>notify('Operador RAVEN · Clase de asalto'));
+document.querySelector('#detailsButton').addEventListener('click',()=>notify('Operador KUNOICHI · Clase de asalto'));
 document.querySelector('#profileButton').addEventListener('click',()=>notify('Perfil de RECRUIT_01 · Nivel 12'));
 document.querySelector('.plus').addEventListener('click',()=>notify('La tienda de créditos estará disponible próximamente.'));
 document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
