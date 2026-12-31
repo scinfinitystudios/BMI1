@@ -172,8 +172,10 @@ function init3D() {
       // Idle de exhibición: movimiento sutil de todo el modelo, sin deformar la malla.
       idleTime += delta;
       if (mixer) mixer.update(delta);
-      operator.position.y = Math.sin(idleTime * 1.8) * 0.025;
-      operator.rotation.z = Math.sin(idleTime * 1.15) * 0.009;
+      operator.position.y = Math.sin(idleTime * 2.0) * 0.065;
+      operator.rotation.z = Math.sin(idleTime * 1.35) * 0.022;
+      const breathing = 1 + Math.sin(idleTime * 2.4) * 0.012;
+      operator.scale.set(breathing, breathing, breathing);
       operator.rotation.y += (targetRotation - operator.rotation.y)*0.035;
       renderer.render(scene,camera);
     };
