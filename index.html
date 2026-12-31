@@ -59,47 +59,22 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">CENTRO DE DESPLIEGUE</span><h2 id="modalTitle">¿LISTO PARA COMBATIR?</h2><p id="modalText">Modo seleccionado: Combate por equipos.</p><div class="modal-actions"><button class="secondary-btn" id="cancelModal">VOLVER</button><button class="primary-btn" id="confirmPlay">CONFIRMAR</button></div></div></div>
-  <section class="settings-overlay" id="settingsOverlay" aria-hidden="true">
-    <div class="settings-panel lobby-settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <button class="settings-close" id="settingsClose" aria-label="Cerrar ajustes">×</button>
-      <span class="eyebrow">CENTRO DE CONFIGURACIÓN</span>
-      <h2 id="settingsTitle">AJUSTES</h2>
-      <p class="settings-intro">Configura NEON STRIKE desde este menú del Lobby.</p>
-      <nav class="lobby-settings-tabs" aria-label="Categorías de ajustes">
-        <button class="active" data-settings-tab="basico">BÁSICO</button>
-        <button data-settings-tab="sensibilidad">SENSIBILIDAD</button>
-        <button data-settings-tab="controles">CONTROLES</button>
-        <button data-settings-tab="graficos">GRÁFICOS</button>
-        <button data-settings-tab="audio">AUDIO</button>
-      </nav>
-      <div class="lobby-settings-page active" data-settings-page="basico">
-        <div class="settings-group"><div class="settings-group-title"><b>PREFERENCIAS GENERALES</b><span>EXPERIENCIA</span></div>
-          <label class="setting-row"><span><b>Reducir animaciones</b><small>Reduce transiciones y efectos de movimiento.</small></span><input class="setting-toggle" id="reduceMotion" type="checkbox"></label>
+  <section class="control-settings lobby-game-settings" id="settingsOverlay" aria-hidden="true">
+    <div class="settings-screen">
+      <header class="settings-screen-head"><div><span class="eyebrow">NEON STRIKE · CONFIGURACIÓN</span><h2 id="settingsTitle">AJUSTES</h2></div><button class="panel-close" id="settingsClose" aria-label="Cerrar">×</button></header>
+      <div class="settings-screen-body">
+        <nav class="settings-nav" aria-label="Categorías de ajustes">
+          <button class="settings-nav-btn active" data-settings-tab="basic">BÁSICO</button><button class="settings-nav-btn" data-settings-tab="sensitivity">SENSIBILIDAD</button><button class="settings-nav-btn" data-settings-tab="controls">CONTROLES</button><button class="settings-nav-btn" data-settings-tab="graphics">GRÁFICOS</button><button class="settings-nav-btn" data-settings-tab="audio">AUDIO</button>
+        </nav>
+        <div class="settings-content">
+          <section class="settings-page active" data-settings-page="basic"><h3>CONFIGURACIÓN BÁSICA</h3><label class="game-setting-row"><span><b>Reducir animaciones</b><small>Reduce los movimientos visuales.</small></span><input id="reduceMotion" type="checkbox" class="setting-toggle"></label></section>
+          <section class="settings-page" data-settings-page="sensitivity"><h3>SENSIBILIDAD</h3><label class="game-setting-row stacked"><span><b>Sensibilidad general</b><output id="sensitivityValue">5</output></span><input id="rotationSensitivity" type="range" min="1" max="10" value="5"></label><p class="setting-note">Afecta la velocidad de giro de la cámara.</p></section>
+          <section class="settings-page" data-settings-page="controls"><h3>CONTROLES</h3><label class="game-setting-row"><span><b>Ayuda de apuntado</b><small>Activa el zoom mientras mantienes APUNTAR.</small></span><input id="lobbyAimZoom" type="checkbox" class="setting-toggle" checked></label><div class="hud-preview-row"><div><b>DISEÑO HUD</b><small>Personaliza la distribución de los controles táctiles.</small></div><button class="hud-customize-button" id="openControlEditor">PERSONALIZAR HUD ↗</button></div><div class="hud-layout-slots"><div class="hud-slot active">DISEÑO 1 <small>CONFIGURABLE EN PARTIDA</small></div><div class="hud-slot">DISEÑO 2 <small>CONFIGURABLE EN PARTIDA</small></div></div></section>
+          <section class="settings-page" data-settings-page="graphics"><h3>GRÁFICOS</h3><label class="game-setting-row"><span><b>Calidad gráfica</b><small>Equilibra detalle y rendimiento.</small></span><select id="graphicsQuality"><option value="low">BAJA</option><option value="medium">MEDIA</option><option value="high">ALTA</option></select></label></section>
+          <section class="settings-page" data-settings-page="audio"><h3>AUDIO</h3><label class="game-setting-row"><span><b>Sonidos de interfaz</b><small>Activa o desactiva los sonidos del juego.</small></span><input id="uiSounds" type="checkbox" class="setting-toggle"></label><p class="setting-note">El volumen general se añadirá cuando incorporemos música y efectos de ambiente.</p></section>
         </div>
       </div>
-      <div class="lobby-settings-page" data-settings-page="sensibilidad">
-        <div class="settings-group"><div class="settings-group-title"><b>SENSIBILIDAD DE CÁMARA</b><span>RESPUESTA</span></div>
-          <label class="setting-row range-row"><span><b>Sensibilidad general</b><small id="sensitivityValue">Normal · 1.0×</small></span><input id="rotationSensitivity" type="range" min="1" max="10" value="5"></label>
-        </div>
-      </div>
-      <div class="lobby-settings-page" data-settings-page="controles">
-        <div class="settings-group"><div class="settings-group-title"><b>PERSONALIZACIÓN</b><span>HUD DE PARTIDA</span></div>
-          <p class="settings-page-copy">Ajusta la posición, tamaño y transparencia de los controles táctiles dentro del campo de entrenamiento.</p>
-          <button class="control-editor-link" id="openControlEditor">PERSONALIZAR HUD ↗</button>
-        </div>
-      </div>
-      <div class="lobby-settings-page" data-settings-page="graficos">
-        <div class="settings-group"><div class="settings-group-title"><b>RENDIMIENTO VISUAL</b><span>CALIDAD</span></div>
-          <label class="setting-row"><span><b>Calidad gráfica</b><small>Ajusta el detalle del visor 3D del Lobby y del entrenamiento.</small></span><select id="graphicsQuality"><option value="low">Baja · Más fluidez</option><option value="medium">Media · Equilibrada</option><option value="high">Alta · Más detalle</option></select></label>
-        </div>
-      </div>
-      <div class="lobby-settings-page" data-settings-page="audio">
-        <div class="settings-group"><div class="settings-group-title"><b>SONIDO</b><span>INTERFAZ</span></div>
-          <label class="setting-row"><span><b>Sonidos de interfaz</b><small>Activa o silencia los tonos al pulsar botones.</small></span><input class="setting-toggle" id="uiSounds" type="checkbox"></label>
-          <p class="settings-page-copy">El volumen general estará disponible cuando se incorporen música y sonido ambiental.</p>
-        </div>
-      </div>
-      <div class="settings-footer"><span id="settingsStatus">Los cambios se guardan automáticamente.</span><button class="primary-btn" id="settingsDone">LISTO</button></div>
+      <footer class="settings-screen-footer"><small id="settingsStatus">Los ajustes se guardan automáticamente.</small><button class="settings-done" id="settingsDone">LISTO</button></footer>
     </div>
   </section>
   <script type="module" src="script.js"></script>
