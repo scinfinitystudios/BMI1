@@ -85,7 +85,7 @@ function init3D() {
     // Respaldo inmediato: se sustituye cuando el GLB termina de cargar.
     operator=buildOperator(); operator.scale.setScalar(1.12); scene.add(operator);
     const loader = new GLTFLoader();
-    loader.load('./assets/kunoichi.glb', (gltf) => {
+    loader.load('./kunoichi-light.glb', (gltf) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);
       const size = bounds.getSize(new THREE.Vector3());
@@ -110,7 +110,7 @@ function init3D() {
       if (label) label.textContent = 'KUNOICHI';
       console.info('NEON STRIKE: modelo Kunoichi GLB cargado.');
     }, undefined, (error) => {
-      console.warn('No se pudo cargar ./assets/kunoichi.glb; se mantiene el operador de respaldo.', error);
+      console.warn('No se pudo cargar ./kunoichi-light.glb; se mantiene el operador de respaldo.', error);
     });
     clock=new THREE.Clock();
     const resize=()=>{if(!renderer)return;const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
