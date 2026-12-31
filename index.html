@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="NEON STRIKE BETA — lobby táctico multijugador.">
+  <title>NEON STRIKE BETA | Lobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEON STRIKE inicio"><span class="brand-mark">N<span>S</span></span><span class="brand-name">NEON STRIKE<small>BETA ACCESS</small></span></a>
+    <div class="top-center"><span class="live-dot"></span> SERVIDORES OPERATIVOS <i></i> TEMPORADA 01</div>
+    <div class="player-area">
+      <div class="wallet"><span class="coin">◆</span><b id="credits">1,250</b><button class="plus" aria-label="Añadir créditos">+</button></div>
+      <button class="profile" id="profileButton"><span class="avatar">R</span><span><b>RECRUIT_01</b><small>NIVEL 12 · NOVATO</small></span><span class="chevron">⌄</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <button class="nav-item active" data-page="inicio"><span class="nav-icon">⌂</span> INICIO <span class="nav-active"></span></button>
+      <button class="nav-item" data-page="operadores"><span class="nav-icon">♙</span> OPERADORES <span class="nav-tag">01</span></button>
+      <button class="nav-item" data-page="arsenal"><span class="nav-icon">⌁</span> ARSENAL</button>
+      <button class="nav-item" data-page="pase"><span class="nav-icon">▤</span> PASE DE BATALLA <span class="new-tag">NUEVO</span></button>
+      <button class="nav-item" data-page="tienda"><span class="nav-icon">◇</span> TIENDA</button>
+      <div class="side-spacer"></div>
+      <div class="side-event"><div class="event-kicker">EVENTO ACTIVO</div><strong>PROTOCOLO<br>FANTASMA</strong><p>Prepárate para el despliegue.</p><span class="event-line"><i></i></span><small>PRÓXIMAMENTE</small></div>
+      <button class="nav-item settings" data-page="ajustes"><span class="nav-icon">⚙</span> AJUSTES</button>
+      <div class="version">NEON STRIKE BETA <span>v0.1.0</span></div>
+    </aside>
+    <main class="main">
+      <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-copy"><div class="eyebrow"><span></span> UNIDAD DE COMBATE · 07</div><h1>DOMINA<br><em>EL CAMPO.</em></h1><p>El combate no espera. Equípate, reúne a tu escuadrón<br class="desktop-only"> y prepárate para entrar en acción.</p><div class="hero-actions"><button class="primary-btn" id="quickPlay"><span>▶</span> JUGAR AHORA</button><button class="secondary-btn" id="detailsButton">VER OPERADOR <span>↗</span></button></div></div>
+        <div class="operator-stage"><div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div><div class="stage-floor"></div><div id="operator3d" aria-label="Vista 3D del operador táctico"></div><div class="operator-shadow"></div><div class="operator-id"><span>OPERADOR SELECCIONADO</span><b id="operatorName">RAVEN</b><small>ASALTO · UNIDAD ÉLITE</small></div><div class="operator-controls"><button id="rotateLeft" aria-label="Girar operador a la izquierda">‹</button><button id="rotateRight" aria-label="Girar operador a la derecha">›</button></div></div>
+        <div class="hero-side"><div class="season-card"><span>TEMPORADA</span><b>01</b><small>EL INICIO</small></div><div class="hero-index">NS / 001<br><span>TACTICAL DIVISION</span></div></div>
+      </section>
+      <section class="bottom-content">
+        <div class="mode-section"><div class="section-heading"><div><span class="eyebrow">SELECCIONA TU DESPLIEGUE</span><h2>MODOS DE JUEGO</h2></div><span class="mode-count">01 — 03</span></div>
+          <div class="mode-grid">
+            <button class="mode-card selected" data-mode="Combate por equipos"><span class="mode-number">01</span><span class="mode-art art-team"></span><span class="mode-info"><b>COMBATE POR EQUIPOS</b><small>Dos equipos. Un objetivo.</small></span><span class="mode-check">✓</span></button>
+            <button class="mode-card" data-mode="Todos contra todos"><span class="mode-number">02</span><span class="mode-art art-solo"></span><span class="mode-info"><b>TODOS CONTRA TODOS</b><small>Sobrevive por tu cuenta.</small></span></button>
+            <button class="mode-card" data-mode="Supervivencia"><span class="mode-number">03</span><span class="mode-art art-survival"></span><span class="mode-info"><b>SUPERVIVENCIA</b><small>El último escuadrón en pie.</small></span><span class="soon">PRÓXIMAMENTE</span></button>
+          </div>
+        </div>
+        <aside class="right-column"><div class="daily-head"><div><span class="eyebrow">OBJETIVOS DE CAMPO</span><h2>MISIONES DIARIAS</h2></div><span class="refresh">↻ 23H 48M</span></div><div class="mission"><span class="mission-icon">◎</span><div><b>PRIMER CONTACTO</b><small>Juega 1 partida</small><div class="progress"><i style="width:0%"></i></div></div><strong>0/1</strong></div><div class="mission"><span class="mission-icon">✦</span><div><b>EN EL OBJETIVO</b><small>Consigue 5 eliminaciones</small><div class="progress"><i style="width:40%"></i></div></div><strong>2/5</strong></div><div class="reward"><span>RECOMPENSA TOTAL</span><b>+ 300 XP</b></div></aside>
+      </section>
+      <footer><span>© 2026 INFINITY STUDIOS</span><span>NEON STRIKE BETA · PROTOTIPO DE LOBBY</span><span class="connection"><i></i> CONEXIÓN ESTABLE</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">CENTRO DE DESPLIEGUE</span><h2 id="modalTitle">¿LISTO PARA COMBATIR?</h2><p id="modalText">Modo seleccionado: Combate por equipos.</p><div class="modal-actions"><button class="secondary-btn" id="cancelModal">VOLVER</button><button class="primary-btn" id="confirmPlay">CONFIRMAR</button></div></div></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
