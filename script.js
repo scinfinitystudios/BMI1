@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const mount = document.querySelector('#operator3d');
 let scene, camera, renderer, operator, mixer, clock;
@@ -81,7 +82,36 @@ function init3D() {
     const key=new THREE.DirectionalLight(0xe3f6ff,3.2); key.position.set(3,5,5); scene.add(key);
     const rim=new THREE.PointLight(0x19d7eb,22,8); rim.position.set(-2,2.7,-2); scene.add(rim);
     const warm=new THREE.PointLight(0xff673e,8,6); warm.position.set(2,1,2); scene.add(warm);
+    // Respaldo inmediato: se sustituye cuando el GLB termina de cargar.
     operator=buildOperator(); operator.scale.setScalar(1.12); scene.add(operator);
+    const loader = new GLTFLoader();
+    loader.load('./assets/kunoichi.glb', (gltf) => {
+      const model = gltf.scene;
+      const bounds = new THREE.Box3().setFromObject(model);
+      const size = bounds.getSize(new THREE.Vector3());
+      const center = bounds.getCenter(new THREE.Vector3());
+      const height = Math.max(size.y, 0.01);
+      const scale = 2.55 / height;
+      model.scale.setScalar(scale);
+      model.position.set(-center.x * scale, -bounds.min.y * scale - 0.04, -center.z * scale);
+      model.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          if (child.material) child.material.side = THREE.FrontSide;
+        }
+      });
+      const loadedOperator = new THREE.Group();
+      loadedOperator.add(model);
+      scene.remove(operator);
+      operator = loadedOperator;
+      scene.add(operator);
+      const label = document.querySelector('#operatorName');
+      if (label) label.textContent = 'KUNOICHI';
+      console.info('NEON STRIKE: modelo Kunoichi GLB cargado.');
+    }, undefined, (error) => {
+      console.warn('No se pudo cargar ./assets/kunoichi.glb; se mantiene el operador de respaldo.', error);
+    });
     clock=new THREE.Clock();
     const resize=()=>{if(!renderer)return;const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
     new ResizeObserver(resize).observe(mount);
