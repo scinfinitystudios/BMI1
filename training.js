@@ -173,95 +173,50 @@ function animate(){
 }
 function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
 function setupControlCustomization(){
-  const panel=document.querySelector('#controlSettingsPanel'),gear=document.querySelector('#controlsSettings');
-  const controls=document.querySelector('#mobileControls');
-  const elements={
-    joystick:document.querySelector('#joystick'),
-    aim:document.querySelector('#aimButton'),
-    fire:document.querySelector('#fireButton')
-  };
-  const edit=document.querySelector('#editControls');
-  const status=document.querySelector('#controlSaveStatus');
-  const sliders={
-    joystick:document.querySelector('#sizeJoystick'),
-    aim:document.querySelector('#sizeAim'),
-    fire:document.querySelector('#sizeFire')
-  };
-  const values={
-    joystick:document.querySelector('#sizeJoystickValue'),
-    aim:document.querySelector('#sizeAimValue'),
-    fire:document.querySelector('#sizeFireValue')
-  };
+  const panel=document.querySelector('#controlSettingsPanel'),gear=document.querySelector('#controlsSettings'),controls=document.querySelector('#mobileControls'),hud=document.querySelector('#hudEditor');
+  const elements={joystick:document.querySelector('#joystick'),aim:document.querySelector('#aimButton'),fire:document.querySelector('#fireButton')};
+  const defaults={joystick:{x:4,y:4,size:100,opacity:100},aim:{x:76,y:6,size:100,opacity:100},fire:{x:88,y:4,size:100,opacity:100}};
+  const layoutKey='neonStrikeHudLayouts';
+  let layouts={1:structuredClone(defaults),2:structuredClone(defaults)},activeSlot=1,editing=false,selected='joystick',drag=null;
+  try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'null');if(saved){layouts=saved;layouts[1]||=structuredClone(defaults);layouts[2]||=structuredClone(defaults);}else{const legacy=JSON.parse(localStorage.getItem(controlLayoutKey)||'null');if(legacy)layouts[1]=Object.fromEntries(Object.keys(defaults).map(k=>[k,{...defaults[k],...(legacy[k]||{})}]));}}catch{}
+  const slot=()=>layouts[activeSlot];
+  const nameMap={joystick:'JOYSTICK',aim:'APUNTAR',fire:'DISPARAR'};
   const applyLayout=()=>{
-    Object.entries(elements).forEach(([key,el])=>{
-      const item=controlLayout[key]||{};
-      const x=item.x??({joystick:4,aim:76,fire:88}[key]);
-      const y=item.y??({joystick:4,aim:6,fire:4}[key]);
-      const size=item.size??100;
-      el.style.position='absolute';
-      el.style.left=x+'%';
-      el.style.bottom=y+'%';
-      el.style.right='auto';
-      el.style.transform='scale('+(size/100)+')';
-      el.style.transformOrigin='bottom left';
-      sliders[key].value=size;
-      values[key].textContent=size+'%';
-    });
+    Object.entries(elements).forEach(([key,el])=>{const v=slot()[key]||defaults[key];el.style.position='absolute';el.style.left=v.x+'%';el.style.bottom=v.y+'%';el.style.right='auto';el.style.transform='scale('+(v.size/100)+')';el.style.transformOrigin='bottom left';el.style.opacity=String(v.opacity/100);});
+    updateSelected();
   };
-  const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
-  const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');edit.checked=false;editingControls=false;controls.classList.remove('editing');};
-  gear.addEventListener('click',open);
-  if(new URLSearchParams(location.search).get('settings')==='controls')open();
-  document.querySelector('#closeControlSettings').addEventListener('click',close);
-  panel.addEventListener('click',e=>{if(e.target===panel)close();});
-  edit.addEventListener('change',()=>{
-    editingControls=edit.checked;
-    controls.classList.toggle('editing',edit.checked);
-    if(edit.checked){
-      panel.classList.remove('open');panel.setAttribute('aria-hidden','true');
-      status.textContent='Arrastra cada control individualmente. Pulsa la tuerca para volver y guardar.';
-    }else{panel.classList.add('open');panel.setAttribute('aria-hidden','false');}
+  const updateSelected=()=>{const v=slot()[selected];document.querySelector('#hudSelectedName').textContent=nameMap[selected];document.querySelector('#hudSize').value=v.size;document.querySelector('#hudSizeValue').textContent=v.size+'%';document.querySelector('#hudOpacity').value=v.opacity;document.querySelector('#hudOpacityValue').textContent=v.opacity+'%';Object.entries(elements).forEach(([k,el])=>el.classList.toggle('hud-selected',k===selected));};
+  const openSettings=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
+  const closeSettings=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');};
+  const openHud=()=>{closeSettings();hud.classList.add('open');hud.setAttribute('aria-hidden','false');document.querySelector('#hudDesignNumber').textContent=activeSlot;controls.classList.add('hud-editing');applyLayout();};
+  const closeHud=()=>{hud.classList.remove('open');hud.setAttribute('aria-hidden','true');controls.classList.remove('hud-editing');drag=null;};
+  gear.addEventListener('click',openSettings);document.querySelector('#closeControlSettings').addEventListener('click',closeSettings);document.querySelector('#settingsDone').addEventListener('click',closeSettings);
+  if(new URLSearchParams(location.search).get('settings')==='controls')openSettings();
+  document.querySelectorAll('[data-settings-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-settings-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-settings-page]').forEach(x=>x.classList.toggle('active',x.dataset.settingsPage===btn.dataset.settingsTab));}));
+  const saveGameSettings=()=>{try{localStorage.setItem('neonStrikeSettings',JSON.stringify(gameSettings));document.querySelector('#settingsSaveStatus').textContent='Ajustes guardados automáticamente.';}catch{document.querySelector('#settingsSaveStatus').textContent='No se pudieron guardar los ajustes.';}};
+  const sensitivity=document.querySelector('#gameSensitivity');sensitivity.value=gameSettings.sensitivity;document.querySelector('#sensitivityOutput').textContent=sensitivity.value;
+  sensitivity.addEventListener('input',()=>{gameSettings.sensitivity=Number(sensitivity.value);document.querySelector('#sensitivityOutput').textContent=sensitivity.value;saveGameSettings();});
+  const sounds=document.querySelector('#settingSounds'),audio=document.querySelector('#settingAudio'),motion=document.querySelector('#settingMotion'),graphics=document.querySelector('#settingGraphics');
+  sounds.checked=audio.checked=!!gameSettings.uiSounds;motion.checked=!!gameSettings.reduceMotion;graphics.value=gameSettings.graphics;
+  [sounds,audio].forEach(el=>el.addEventListener('change',()=>{gameSettings.uiSounds=el.checked;sounds.checked=audio.checked=el.checked;saveGameSettings();}));
+  motion.addEventListener('change',()=>{gameSettings.reduceMotion=motion.checked;saveGameSettings();});
+  graphics.addEventListener('change',()=>{gameSettings.graphics=graphics.value;const caps={low:.85,medium:1.25,high:1.8};renderer.setPixelRatio(Math.min(devicePixelRatio||1,caps[gameSettings.graphics]));saveGameSettings();});
+  document.querySelector('#settingAimZoom').checked=gameSettings.aimZoom!==false;
+  document.querySelector('#settingAimZoom').addEventListener('change',e=>{gameSettings.aimZoom=e.target.checked;saveGameSettings();});
+  document.querySelector('#openHudEditor').addEventListener('click',openHud);
+  document.querySelector('#closeHudEditor').addEventListener('click',closeHud);
+  document.querySelector('#hudCancel').addEventListener('click',()=>{applyLayout();closeHud();});
+  document.querySelectorAll('[data-hud-slot]').forEach(btn=>btn.addEventListener('click',()=>{activeSlot=Number(btn.dataset.hudSlot);document.querySelectorAll('[data-hud-slot]').forEach(x=>{x.classList.toggle('active',x===btn);x.querySelector('small').textContent=x===btn?'ACTIVO':'CAMBIAR';});document.querySelector('#hudDesignNumber').textContent=activeSlot;applyLayout();}));
+  document.querySelector('#hudSize').addEventListener('input',e=>{slot()[selected].size=Number(e.target.value);document.querySelector('#hudSizeValue').textContent=e.target.value+'%';applyLayout();});
+  document.querySelector('#hudOpacity').addEventListener('input',e=>{slot()[selected].opacity=Number(e.target.value);document.querySelector('#hudOpacityValue').textContent=e.target.value+'%';applyLayout();});
+  Object.entries(elements).forEach(([key,el])=>{
+    el.addEventListener('pointerdown',e=>{if(!hud.classList.contains('open'))return;e.preventDefault();e.stopPropagation();selected=key;updateSelected();const p=controls.getBoundingClientRect(),v=slot()[key];drag={id:e.pointerId,key,x:e.clientX,y:e.clientY,baseX:v.x,baseY:v.y,w:p.width,h:p.height};el.setPointerCapture(e.pointerId);});
+    el.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const v=slot()[drag.key];v.x=Math.max(0,Math.min(96,drag.baseX+(e.clientX-drag.x)/drag.w*100));v.y=Math.max(0,Math.min(92,drag.baseY-(e.clientY-drag.y)/drag.h*100));applyLayout();});
+    ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,e=>{if(drag?.id===e.pointerId)drag=null;}));
+    el.addEventListener('click',e=>{if(hud.classList.contains('open')){e.preventDefault();e.stopPropagation();selected=key;updateSelected();}});
   });
-  Object.entries(sliders).forEach(([key,slider])=>{
-    slider.addEventListener('input',()=>{
-      controlLayout[key].size=Number(slider.value);
-      applyLayout();
-    });
-  });
-  const makeDraggable=(el,key)=>{
-    let pointer=null,startX=0,startY=0,baseX=0,baseY=0;
-    el.addEventListener('pointerdown',e=>{
-      if(!editingControls||panel.classList.contains('open'))return;
-      e.preventDefault();e.stopPropagation();pointer=e.pointerId;startX=e.clientX;startY=e.clientY;
-      const r=el.getBoundingClientRect(),parent=controls.getBoundingClientRect();
-      baseX=(r.left-parent.left)/parent.width*100;
-      baseY=(parent.bottom-r.bottom)/parent.height*100;
-      el.setPointerCapture(pointer);
-    });
-    el.addEventListener('pointermove',e=>{
-      if(pointer!==e.pointerId)return;
-      const parent=controls.getBoundingClientRect();
-      const x=Math.max(0,Math.min(96,baseX+(e.clientX-startX)/parent.width*100));
-      const y=Math.max(0,Math.min(90,baseY-(e.clientY-startY)/parent.height*100));
-      controlLayout[key].x=x;controlLayout[key].y=y;
-      el.style.left=x+'%';el.style.bottom=y+'%';
-    });
-    const stop=e=>{if(pointer===e.pointerId)pointer=null;};
-    el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);
-  };
-  Object.entries(elements).forEach(([key,el])=>makeDraggable(el,key));
-  document.querySelector('#saveControls').addEventListener('click',()=>{
-    try{
-      localStorage.setItem(controlLayoutKey,JSON.stringify(controlLayout));
-      status.textContent='¡Controles guardados correctamente!';
-      edit.checked=false;editingControls=false;controls.classList.remove('editing');
-    }catch{status.textContent='No se pudieron guardar. Revisa el almacenamiento del navegador.';}
-  });
-  document.querySelector('#resetControls').addEventListener('click',()=>{
-    controlLayout={joystick:{x:4,y:4,size:100},aim:{x:76,y:6,size:100},fire:{x:88,y:4,size:100}};
-    applyLayout();
-    status.textContent='Posiciones y tamaños originales restaurados. Pulsa Guardar para conservarlos.';
-  });
+  document.querySelector('#resetHud').addEventListener('click',()=>{slot()[selected]={...defaults[selected]};applyLayout();});
+  document.querySelector('#hudSave').addEventListener('click',()=>{try{localStorage.setItem(layoutKey,JSON.stringify(layouts));localStorage.setItem(controlLayoutKey,JSON.stringify(layouts[1]));document.querySelector('#settingsSaveStatus').textContent='Diseño HUD '+activeSlot+' guardado.';closeHud();}catch{document.querySelector('#settingsSaveStatus').textContent='No se pudo guardar el HUD.';}});
   applyLayout();
 }
 function bindControls(){
