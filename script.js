@@ -307,7 +307,6 @@ document.addEventListener('pointermove',e=>{
  const key=dragState.key,v=lobbyControlLayout[key];v.x=dragState.x+e.clientX-dragState.startX;v.y=dragState.y+e.clientY-dragState.startY;applyLobbyControlLayout();
 },true);
 document.addEventListener('pointerup',e=>{if(dragState?.id===e.pointerId)dragState=null;},true);
-document.addEventListener('click',e=>{if(lobbyEditing&&controlHub.classList.contains('open')){e.preventDefault();e.stopImmediatePropagation();}},true);
 document.querySelector('#lobbyControlSave').addEventListener('click',()=>{try{localStorage.setItem(lobbyLayoutKey,JSON.stringify(lobbyControlLayout));lobbyStatus.textContent='Distribución del Lobby guardada correctamente.';lobbyEdit.checked=false;setLobbyEditing(false);}catch{lobbyStatus.textContent='No se pudo guardar la configuración.';}});
 document.querySelector('#lobbyControlReset').addEventListener('click',()=>{lobbyControlLayout=JSON.parse(JSON.stringify(lobbyDefaults));applyLobbyControlLayout();setLobbyTarget();lobbyStatus.textContent='Distribución original restaurada. Pulsa Guardar para conservarla.';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&controlHub.classList.contains('open'))closeControlHub();});
