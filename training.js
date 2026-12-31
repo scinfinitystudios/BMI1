@@ -12,7 +12,7 @@ const toast = document.querySelector('#toast');
 const mobile = matchMedia('(pointer:coarse), (max-width:800px)').matches;
 
 let scene, camera, renderer, clock, raycaster;
-let running = false, aiming = false, score = 0, hits = 0, timeLeft = 90;
+let running = false, aiming = false, editingControls = false, score = 0, hits = 0, timeLeft = 90;
 let targets = [], shotCooldown = 0, toastTimeout, yaw = 0, pitch = 0;
 const keys = new Set();
 const movement = {x:0,y:0};
@@ -180,11 +180,11 @@ function setupControlCustomization(){
     scale.value=controlLayout.scale||100;scaleValue.textContent=(controlLayout.scale||100)+'%';
   };
   const open=()=>{panel.classList.add('open');panel.setAttribute('aria-hidden','false');};
-  const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');edit.checked=false;controls.classList.remove('editing');};
+  const close=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');edit.checked=false;editingControls=false;controls.classList.remove('editing');};
   gear.addEventListener('click',open);
   document.querySelector('#closeControlSettings').addEventListener('click',close);
   panel.addEventListener('click',e=>{if(e.target===panel)close();});
-  edit.addEventListener('change',()=>{controls.classList.toggle('editing',edit.checked);if(edit.checked){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');status.textContent='Arrastra el joystick y los botones. Abre la tuerca para guardar.';}else{panel.classList.add('open');panel.setAttribute('aria-hidden','false');}});
+  edit.addEventListener('change',()=>{editingControls=edit.checked;controls.classList.toggle('editing',edit.checked);if(edit.checked){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');status.textContent='Arrastra el joystick y los botones. Abre la tuerca para guardar.';}else{panel.classList.add('open');panel.setAttribute('aria-hidden','false');}});
   scale.addEventListener('input',()=>{controlLayout.scale=Number(scale.value);applyLayout();});
   const makeDraggable=(el,key)=>{
     let pointer=null,startX=0,startY=0,baseX=0,baseY=0;
@@ -228,17 +228,17 @@ function bindControls(){
   renderer.domElement.addEventListener('pointercancel',()=>look.active=false);
   const joystick=document.querySelector('#joystick'),knob=document.querySelector('#joystickKnob');
   let joyId=null;
-  joystick.addEventListener('pointerdown',e=>{joyId=e.pointerId;joystick.setPointerCapture(joyId);moveJoy(e);});
-  joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyId)moveJoy(e);});
+  joystick.addEventListener('pointerdown',e=>{if(editingControls)return;joyId=e.pointerId;joystick.setPointerCapture(joyId);moveJoy(e);});
+  joystick.addEventListener('pointermove',e=>{if(!editingControls&&e.pointerId===joyId)moveJoy(e);});
   const resetJoy=()=>{joyId=null;movement.x=0;movement.y=0;knob.style.transform='translate(-50%,-50%)';};
   joystick.addEventListener('pointerup',resetJoy);joystick.addEventListener('pointercancel',resetJoy);
   function moveJoy(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=34,len=Math.hypot(dx,dy),scale=len>max?max/len:1;movement.x=dx*scale/max;movement.y=dy*scale/max;knob.style.transform=`translate(calc(-50% + ${dx*scale}px),calc(-50% + ${dy*scale}px))`;}
   const aimButton=document.querySelector('#aimButton');
   const setAim=v=>{aiming=v;aimButton.classList.toggle('active',v);crosshair.classList.toggle('aiming',v);camera.fov=v?48:76;camera.updateProjectionMatrix();};
-  aimButton.addEventListener('pointerdown',e=>{e.preventDefault();setAim(true);});
+  aimButton.addEventListener('pointerdown',e=>{if(editingControls)return;e.preventDefault();setAim(true);});
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>aimButton.addEventListener(ev,()=>setAim(false)));
   const fireButton=document.querySelector('#fireButton');
-  fireButton.addEventListener('pointerdown',e=>{e.preventDefault();fire();});
+  fireButton.addEventListener('pointerdown',e=>{if(editingControls)return;e.preventDefault();fire();});
   document.querySelector('#startButton').addEventListener('click',start);
   document.querySelector('#retryButton').addEventListener('click',start);
   addEventListener('resize',onResize);
