@@ -12,7 +12,7 @@ const toast = document.querySelector('#toast');
 const mobile = matchMedia('(pointer:coarse), (max-width:800px)').matches;
 
 let scene, camera, renderer, clock, raycaster;
-let running = false, aiming = false, editingControls = false, score = 0, hits = 0, timeLeft = 90;
+let running = false, aiming = false, editingControls = false, score = 0, hits = 0;
 let targets = [], shotCooldown = 0, toastTimeout, yaw = 0, pitch = 0;
 const keys = new Set();
 const movement = {x:0,y:0};
@@ -110,7 +110,8 @@ function fire(){
       hits++; score+=100; target.visible=false; setScore(); updateTargets();
       hitMarker.classList.remove('show');void hitMarker.offsetWidth;hitMarker.classList.add('show');
       showToast('¡IMPACTO CONFIRMADO! +100');
-      if(targets.every(t=>!t.visible)) finish(true);
+      // Reaparece para mantener la práctica continua.
+      setTimeout(()=>{if(running){target.visible=true;updateTargets();}},650);
     }
   }else{
     // Small firing feedback without a hit.
@@ -126,19 +127,13 @@ function finish(allCleared=false){
   document.querySelector('#resultOverlay').classList.add('open');
 }
 function start(){
-  score=0;hits=0;timeLeft=90;shotCooldown=0;
+  score=0;hits=0;shotCooldown=0;
   targets.forEach(t=>t.visible=true);
-  setScore();updateTargets();timerEl.textContent='01:30';
+  setScore();updateTargets();timerEl.textContent='∞';
   document.querySelector('#resultOverlay').classList.remove('open');
   document.querySelector('#introOverlay').style.display='none';
   running=true;clock.start();
   if(!mobile) renderer.domElement.requestPointerLock?.();
-}
-function updateTimer(dt){
-  timeLeft=Math.max(0,timeLeft-dt);
-  const seconds=Math.ceil(timeLeft);
-  timerEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
-  if(timeLeft<=0)finish(false);
 }
 function updateMovement(dt){
   const forward=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-movement.y;
@@ -163,7 +158,7 @@ function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta()||0,.04);
   shotCooldown=Math.max(0,shotCooldown-dt);
-  if(running){updateTimer(dt);updateMovement(dt);updateTargetsMotion(clock.elapsedTime);}
+  if(running){updateMovement(dt);updateTargetsMotion(clock.elapsedTime);}
   camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
   renderer.render(scene,camera);
 }
