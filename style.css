@@ -326,3 +326,5 @@ footer{
 .settings-footer .primary-btn{height:40px;min-width:150px;font-size:12px}
 body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 @media(max-width:700px){.settings-overlay{padding:10px}.settings-panel{max-height:92vh;padding:22px 17px}.settings-panel h2{font-size:36px}.settings-footer{align-items:stretch;flex-direction:column}.settings-footer .primary-btn{width:100%}.settings-group-title span{font-size:8px}.setting-row small{max-width:220px}}
+
+@media(max-width:700px){.sidebar .settings{display:flex;}}
