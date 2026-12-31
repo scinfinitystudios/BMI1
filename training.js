@@ -10,6 +10,9 @@ const crosshair = document.querySelector('#crosshair');
 const hitMarker = document.querySelector('#hitMarker');
 const toast = document.querySelector('#toast');
 const mobile = matchMedia('(pointer:coarse), (max-width:800px)').matches;
+const gameSettingsDefaults={graphics:'medium',sensitivity:5,uiSounds:true,reduceMotion:false};
+let gameSettings={...gameSettingsDefaults};
+try{gameSettings={...gameSettingsDefaults,...JSON.parse(localStorage.getItem('neonStrikeSettings')||'{}')};}catch{}
 
 let scene, camera, renderer, clock, raycaster;
 let running = false, aiming = false, editingControls = false, score = 0, hits = 0;
@@ -38,7 +41,8 @@ function buildArena() {
   camera.position.set(0,1.7,7);
   scene.add(camera);
   renderer = new THREE.WebGLRenderer({antialias:!mobile,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.25:1.7));
+  const pixelCaps={low:.85,medium:1.25,high:1.8};
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelCaps[gameSettings.graphics]||(mobile?1.25:1.7)));
   renderer.setSize(innerWidth,innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -96,8 +100,13 @@ function buildTargets() {
 function updateTargets(){targetsEl.textContent=String(targets.filter(t=>t.visible).length).padStart(2,'0');}
 function setScore(){scoreEl.textContent=String(score).padStart(4,'0');hitsEl.textContent=String(hits).padStart(2,'0');}
 function showToast(message){toast.textContent=message;toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>toast.classList.remove('show'),1050);}
+function playShotTone(){
+  if(!gameSettings.uiSounds)return;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='square';osc.frequency.setValueAtTime(170,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(65,ctx.currentTime+.09);gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.1);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.1);osc.onended=()=>ctx.close();}catch{}
+}
 function fire(){
   if(!running||shotCooldown>0)return;
+  playShotTone();
   shotCooldown=.24;
   raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
   const visibleTargets=targets.filter(t=>t.visible);
@@ -158,7 +167,7 @@ function animate(){
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta()||0,.04);
   shotCooldown=Math.max(0,shotCooldown-dt);
-  if(running){updateMovement(dt);updateTargetsMotion(clock.elapsedTime);}
+  if(running){updateMovement(dt);if(!gameSettings.reduceMotion)updateTargetsMotion(clock.elapsedTime);}
   camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
   renderer.render(scene,camera);
 }
@@ -259,9 +268,9 @@ function bindControls(){
   addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space')fire();});
   addEventListener('keyup',e=>keys.delete(e.code));
   renderer.domElement.addEventListener('click',()=>{if(running&&!mobile&&!document.pointerLockElement)renderer.domElement.requestPointerLock?.();else if(running&&!mobile)fire();});
-  addEventListener('mousemove',e=>{if(running&&document.pointerLockElement){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15);}});
+  addEventListener('mousemove',e=>{if(running&&document.pointerLockElement){const lookSpeed=.0022*(Number(gameSettings.sensitivity)||5)/5;yaw-=e.movementX*lookSpeed;pitch-=e.movementY*lookSpeed;pitch=THREE.MathUtils.clamp(pitch,-1.15,1.15);}});
   renderer.domElement.addEventListener('pointerdown',e=>{if(!running||!mobile||e.pointerType!=='touch')return;look.active=true;look.x=e.clientX;look.y=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
-  renderer.domElement.addEventListener('pointermove',e=>{if(!look.active||!running||e.pointerType!=='touch')return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.1,1.1);});
+  renderer.domElement.addEventListener('pointermove',e=>{if(!look.active||!running||e.pointerType!=='touch')return;const dx=e.clientX-look.x,dy=e.clientY-look.y;look.x=e.clientX;look.y=e.clientY;const lookSpeed=.004*(Number(gameSettings.sensitivity)||5)/5;yaw-=dx*lookSpeed;pitch=THREE.MathUtils.clamp(pitch-dy*lookSpeed,-1.1,1.1);});
   renderer.domElement.addEventListener('pointerup',()=>look.active=false);
   renderer.domElement.addEventListener('pointercancel',()=>look.active=false);
   const joystick=document.querySelector('#joystick'),knob=document.querySelector('#joystickKnob');
