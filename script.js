@@ -114,7 +114,19 @@ function init3D() {
     clock=new THREE.Clock();
     const resize=()=>{if(!renderer)return;const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
     new ResizeObserver(resize).observe(mount);
-    const animate=()=>{requestAnimationFrame(animate);const t=clock.getElapsedTime();operator.rotation.y+=(targetRotation-operator.rotation.y)*.035;operator.position.y=-.04+Math.sin(t*1.15)*.025;renderer.render(scene,camera)};
+    const animate=()=>{
+      requestAnimationFrame(animate);
+      const t=clock.getElapsedTime();
+      // Idle procedural: Kunoichi permanece anclada en el mismo punto.
+      // Solo aplica balanceo y respiración muy sutiles al modelo completo.
+      operator.rotation.y += (targetRotation + Math.sin(t*0.42)*0.025 - operator.rotation.y)*0.035;
+      operator.position.set(0, -0.04 + Math.sin(t*1.35)*0.012, 0);
+      operator.rotation.x = Math.sin(t*0.7)*0.006;
+      operator.rotation.z = Math.sin(t*0.55)*0.004;
+      const breath = 1 + Math.sin(t*1.35)*0.0025;
+      operator.scale.set(1, breath, 1);
+      renderer.render(scene,camera);
+    };
     animate();
   } catch (e) {
     console.error('No se pudo iniciar el visor 3D:',e);
