@@ -262,6 +262,7 @@ document.querySelector('#rotationSensitivity').addEventListener('input', e => { 
 document.querySelector('#uiSounds').addEventListener('change', e => { settings.uiSounds=e.target.checked; saveSettings(); });
 document.querySelector('#reduceMotion').addEventListener('change', e => { settings.reduceMotion=e.target.checked; saveSettings(); });
 document.querySelector('#settingsClose').addEventListener('click', closeSettings);
+document.querySelector('#openControlEditor').addEventListener('click',()=>{window.location.href='training.html?settings=controls';});
 document.querySelector('#settingsDone').addEventListener('click', closeSettings);
 settingsOverlay.addEventListener('click', e => { if (e.target===settingsOverlay) closeSettings(); });
 document.addEventListener('keydown', e => { if (e.key==='Escape' && settingsOverlay.classList.contains('open')) closeSettings(); });
