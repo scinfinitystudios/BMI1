@@ -213,13 +213,14 @@ function notify(message) {
   playUiTone(); const el=document.querySelector('#toast'); el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
 }
 let selectedMode='Combate por equipos';
-document.querySelectorAll('.mode-card').forEach(card=>card.addEventListener('click',()=>{
-  if(card.dataset.mode==='Supervivencia'){notify('Este modo estará disponible en una próxima actualización.');return;}
-  selectedMode=card.dataset.mode;
-  document.querySelectorAll('.mode-card').forEach(c=>{c.classList.remove('selected');c.querySelector('.mode-check')?.remove()});
-  card.classList.add('selected');const check=document.createElement('span');check.className='mode-check';check.textContent='✓';card.append(check);
-  document.querySelector('.mode-count').textContent=String([...document.querySelectorAll('.mode-card')].indexOf(card)+1).padStart(2,'0')+' — 04';
-}));
+const modeOverlay=document.querySelector('#modeSelectOverlay');
+function syncModeSelection(){document.querySelectorAll('.mode-card,.mode-choice').forEach(card=>{const active=card.dataset.mode===selectedMode;card.classList.toggle('selected',active);card.classList.toggle('active',active);if(card.classList.contains('mode-card')){card.querySelector('.mode-check')?.remove();if(active){const check=document.createElement('span');check.className='mode-check';check.textContent='✓';card.append(check)}}});document.querySelector('#modeSelectedName').textContent=selectedMode.toUpperCase();}
+function openModeSelector(){syncModeSelection();modeOverlay.classList.add('open');modeOverlay.setAttribute('aria-hidden','false')}
+function closeModeSelector(){modeOverlay.classList.remove('open');modeOverlay.setAttribute('aria-hidden','true')}
+document.querySelector('#openModeSelect').addEventListener('click',openModeSelector);
+document.querySelector('#closeModeSelect').addEventListener('click',closeModeSelector);
+document.querySelectorAll('.mode-card,.mode-choice').forEach(card=>card.addEventListener('click',()=>{if(card.dataset.mode==='Supervivencia'){notify('Este modo estará disponible en una próxima actualización.');return;}selectedMode=card.dataset.mode;syncModeSelection();if(card.classList.contains('mode-choice')) return;}));
+document.querySelector('#deploySelectedMode').addEventListener('click',()=>{closeModeSelector();openModal()});
 const modal=document.querySelector('#modal');
 function openModal(){document.querySelector('#modalText').textContent='Modo seleccionado: '+selectedMode+'.';document.querySelector('#confirmPlay').textContent=selectedMode==='Campo de entrenamiento'?'INICIAR ENTRENAMIENTO':'CONFIRMAR';modal.classList.add('open')}
 document.querySelector('#quickPlay').addEventListener('click',openModal);
