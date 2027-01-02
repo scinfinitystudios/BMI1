@@ -568,3 +568,17 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   .reward { padding-top:5px; font-size:8px; }
   footer { padding-top:5px; font-size:7px; }
 }
+
+
+/* Ajuste de composición: elevar la interfaz dentro del lienzo 16:9 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .main { grid-template-rows:minmax(0,1.42fr) minmax(0,.88fr) auto; padding-top:0; }
+  .hero { align-items:center; }
+  .hero-copy { transform:translateY(-12px); }
+  .operator-stage { top:-10px; bottom:10px; }
+  .bottom-content { align-content:start; padding-top:4px; padding-bottom:3px; margin-top:-4px; }
+  .section-heading,.daily-head { margin-bottom:4px; }
+  .mode-card { height:clamp(46px,10.8vh,62px); }
+  .right-column { align-self:start; }
+  .main > footer { margin-top:0; padding-top:4px; }
+}
