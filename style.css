@@ -653,3 +653,69 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
  .mode-selected-label b{font-size:9px}
  .mode-deploy-button{min-width:92px}
 }
+
+
+/* NEON STRIKE — corrección responsive real: pantalla completa en horizontal */
+@media (orientation:landscape) {
+  html {width:100%;min-height:100%;height:auto;background:#070c14}
+  body {width:100%;max-width:none;height:auto;min-height:100dvh;margin:0;position:relative;overflow-x:hidden;overflow-y:auto}
+  .layout {width:100%;height:auto;min-height:calc(100dvh - 64px)}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .topbar {width:100%;height:52px;min-height:52px;padding:0 clamp(12px,2vw,28px)}
+  .layout {height:auto;min-height:calc(100dvh - 52px);align-items:stretch}
+  .sidebar {width:clamp(118px,14vw,168px);min-height:calc(100dvh - 52px);padding:12px 8px}
+  .nav-label {font-size:8px;padding:0 8px 7px}
+  .nav-item {height:34px;padding:0 8px;font-size:10px;gap:8px}
+  .nav-icon {font-size:15px;width:13px}
+  .side-event {margin:8px 2px;padding:8px}
+  .side-event strong {font-size:16px;margin:6px 0 4px}
+  .side-event p {font-size:8px;margin-bottom:7px}
+  .side-event small,.event-kicker,.version {font-size:7px}
+  .version {padding-top:8px}
+  .main {min-width:0;width:auto;height:auto;min-height:calc(100dvh - 52px);padding:0 clamp(12px,1.5vw,22px) 8px;display:grid;grid-template-rows:minmax(245px,1fr) auto auto;align-content:start}
+  .hero {width:100%;height:auto;min-height:245px;max-height:420px;aspect-ratio:auto;align-items:center}
+  .hero-copy {width:42%;max-width:440px;padding-left:2.5%;margin:0;transform:none}
+  .hero h1 {font-size:clamp(36px,6.5vh,58px);line-height:.84;margin:10px 0 7px}
+  .hero-copy p {font-size:clamp(9px,1.6vh,12px);line-height:1.3;margin:5px 0;max-width:290px}
+  .hero-actions {gap:7px;margin-top:10px;flex-wrap:wrap}
+  .primary-btn,.secondary-btn {height:32px;min-width:0;padding:0 12px;font-size:10px}
+  .operator-stage {left:43%;right:7%;top:0;bottom:0;min-width:0}
+  .stage-ring {width:min(26vh,150px);height:min(26vh,150px);top:52%}
+  .ring-two {width:min(34vh,195px);height:min(34vh,195px)}
+  .operator-id {left:2%;bottom:7px;padding:4px 8px}
+  .operator-id span,.operator-id small {font-size:7px}
+  .operator-id b {font-size:17px}
+  .operator-controls {right:2%;bottom:8px}
+  .operator-controls button {width:23px;height:23px;font-size:17px}
+  .hero-side {display:none}
+  .bottom-content {min-height:0;width:100%;gap:12px;padding:10px 0 6px;grid-template-columns:minmax(0,1.7fr) minmax(150px,.85fr)}
+  .section-heading,.daily-head {margin-bottom:6px}
+  .section-heading h2,.daily-head h2 {font-size:16px}
+  .eyebrow {font-size:8px;letter-spacing:1px}
+  .mode-grid {gap:6px}
+  .mode-card {height:clamp(58px,12vh,82px);min-width:0}
+  .mode-number {top:4px;left:6px;font-size:9px}
+  .mode-info {left:7px;right:5px;bottom:5px}
+  .mode-info b {font-size:10px}
+  .mode-info small {font-size:7px}
+  .mode-check {top:4px;right:4px;width:16px;height:16px}
+  .right-column {min-width:0;padding-left:9px}
+  .mission {padding:5px;margin-bottom:4px;gap:5px}
+  .mission-icon {width:20px;height:20px}
+  .mission b,.mission small,.mission strong {font-size:8px}
+  .progress {margin-top:3px}
+  .reward {padding-top:5px;font-size:8px}
+  .main > footer {margin-top:0;padding-top:5px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:760px) {
+  .sidebar {width:54px;padding:10px 5px}
+  .nav-label,.nav-item:not(.settings),.side-event,.version {font-size:0}
+  .nav-item {justify-content:center;padding:0;height:34px}
+  .nav-icon {font-size:15px}
+  .main {padding-left:9px;padding-right:9px}
+  .hero-copy {width:46%}
+  .hero h1 {font-size:clamp(32px,6vh,46px)}
+  .operator-stage {left:45%;right:3%}
+  .bottom-content {grid-template-columns:minmax(0,1.4fr) minmax(125px,.8fr);gap:8px}
+}
