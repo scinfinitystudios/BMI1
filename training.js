@@ -37,13 +37,15 @@ function buildArena() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x091522);
   scene.fog = new THREE.Fog(0x091522,18,48);
-  camera = new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.08,100);
+  const viewWidth = mount.clientWidth || innerWidth;
+  const viewHeight = mount.clientHeight || innerHeight;
+  camera = new THREE.PerspectiveCamera(76,viewWidth/viewHeight,.08,100);
   camera.position.set(0,1.7,7);
   scene.add(camera);
   renderer = new THREE.WebGLRenderer({antialias:!mobile,powerPreference:'high-performance'});
   const pixelCaps={low:.85,medium:1.25,high:1.8};
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelCaps[gameSettings.graphics]||(mobile?1.25:1.7)));
-  renderer.setSize(innerWidth,innerHeight);
+  renderer.setSize(viewWidth,viewHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -171,7 +173,7 @@ function animate(){
   camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
   renderer.render(scene,camera);
 }
-function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
+function onResize(){const w=mount.clientWidth||innerWidth;const h=mount.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
 function setupControlCustomization(){
   const panel=document.querySelector('#controlSettingsPanel'),gear=document.querySelector('#controlsSettings'),controls=document.querySelector('#mobileControls'),hud=document.querySelector('#hudEditor');
   const elements={joystick:document.querySelector('#joystick'),aim:document.querySelector('#aimButton'),fire:document.querySelector('#fireButton')};
