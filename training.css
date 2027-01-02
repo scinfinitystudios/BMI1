@@ -97,3 +97,21 @@
 }
 
 .hud-editor-tools{z-index:50}
+
+
+/* Campo de entrenamiento — área de juego panorámica 16:9 */
+@media (orientation: landscape) {
+  html,body { width:100%; height:100%; background:#02060b; }
+  #gameRoot {
+    width:min(100vw,177.7778vh);
+    height:min(100vh,56.25vw);
+    min-height:0;
+    margin:0 auto;
+    aspect-ratio:16 / 9;
+    background:#080d16;
+    overflow:hidden;
+  }
+}
+@media (orientation: portrait) {
+  #gameRoot { width:100vw; height:100dvh; }
+}
