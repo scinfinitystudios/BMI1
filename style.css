@@ -719,3 +719,183 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   .operator-stage {left:45%;right:3%}
   .bottom-content {grid-template-columns:minmax(0,1.4fr) minmax(125px,.8fr);gap:8px}
 }
+
+
+/* NEON STRIKE — lobby principal estilo shooter móvil */
+:root {--lobby-glass:rgba(7,14,24,.78);--lobby-edge:rgba(139,190,210,.2)}
+body {background:#050a12}
+.topbar {
+  height:68px;padding:0 clamp(16px,2.5vw,42px);
+  background:linear-gradient(180deg,rgba(4,9,16,.96),rgba(5,11,19,.76));
+  border-bottom:1px solid var(--lobby-edge);backdrop-filter:blur(14px)
+}
+.brand-mark {box-shadow:0 0 18px rgba(38,217,232,.12)}
+.top-center {font-size:11px;letter-spacing:2px}
+.player-area {gap:clamp(12px,2vw,28px)}
+.layout {height:calc(100dvh - 68px);min-height:0;overflow:hidden}
+.sidebar {
+  width:78px;min-width:78px;padding:18px 8px 12px;
+  align-items:center;background:rgba(5,12,21,.88);
+  border-right:1px solid var(--lobby-edge);backdrop-filter:blur(12px)
+}
+.nav-label,.side-spacer,.side-event,.version {display:none}
+.nav-item {
+  width:100%;height:62px;min-height:62px;padding:7px 2px;
+  flex-direction:column;justify-content:center;gap:3px;
+  text-align:center;font-size:9px;letter-spacing:.55px;
+  border:1px solid transparent
+}
+.nav-icon {width:auto;font-size:21px;line-height:22px}
+.nav-tag,.new-tag {display:none}
+.nav-item.active {background:linear-gradient(145deg,rgba(38,217,232,.18),rgba(38,217,232,.035));border-color:rgba(38,217,232,.16)}
+.nav-item.active:before {left:0;top:10px;bottom:10px;width:2px}
+.nav-item.settings {margin-top:auto}
+.main {
+  position:relative;isolation:isolate;min-width:0;height:100%;
+  padding:0;overflow:hidden;background:#07111d
+}
+.hero {
+  position:absolute;inset:0 0 0 0;width:100%;height:100%;
+  min-height:0;max-height:none;aspect-ratio:auto;
+  border:0;overflow:hidden;align-items:center;
+  background:
+    radial-gradient(ellipse at 70% 42%,rgba(10,105,128,.3),transparent 34%),
+    linear-gradient(105deg,#091522 0%,#081321 42%,#07101b 100%)
+}
+.hero:before {
+  background:
+    radial-gradient(ellipse at 69% 48%,rgba(13,133,154,.22),transparent 37%),
+    linear-gradient(90deg,rgba(5,12,21,.98) 0%,rgba(5,12,21,.74) 34%,rgba(5,12,21,.08) 68%,rgba(5,12,21,.52) 100%)
+}
+.hero-grid {opacity:.12;background-size:48px 48px}
+.hero-copy {
+  position:absolute;left:clamp(22px,4vw,68px);top:15%;width:36%;
+  max-width:500px;padding:0;margin:0;z-index:3
+}
+.hero-copy .eyebrow {font-size:10px;letter-spacing:2.2px}
+.hero h1 {
+  font-size:clamp(64px,7vw,112px);line-height:.78;
+  letter-spacing:-1.5px;margin:22px 0 16px;
+  text-shadow:0 8px 35px rgba(0,0,0,.4)
+}
+.hero-copy p {max-width:390px;font-size:clamp(13px,1.1vw,16px);line-height:1.45}
+.hero-actions {margin-top:24px;gap:10px}
+.primary-btn {min-width:190px;height:50px;font-size:15px;box-shadow:0 8px 28px rgba(38,217,232,.22)}
+.secondary-btn {height:50px;font-size:13px}
+.operator-stage {
+  left:39%;right:13%;top:0;bottom:100px;z-index:2;
+  opacity:1;pointer-events:none
+}
+#operator3d {pointer-events:auto}
+.stage-ring {width:min(34vw,390px);height:min(34vw,390px);top:52%;border-color:rgba(38,217,232,.2)}
+.ring-two {width:min(43vw,490px);height:min(43vw,490px)}
+.stage-floor {bottom:4%}
+.operator-shadow {bottom:3%}
+.operator-id {left:5%;bottom:10px}
+.operator-controls {right:3%;bottom:12px}
+.hero-side {right:3%;top:7%}
+.season-card {background:rgba(5,12,21,.3);backdrop-filter:blur(8px)}
+.hero-index {margin-top:clamp(90px,13vh,170px)}
+.bottom-content {
+  position:absolute;z-index:5;left:clamp(16px,2vw,32px);right:clamp(16px,2vw,32px);
+  bottom:12px;padding:12px 14px 13px;gap:18px;
+  grid-template-columns:minmax(0,1.8fr) minmax(220px,.72fr);
+  background:linear-gradient(110deg,rgba(5,12,21,.91),rgba(8,18,29,.82));
+  border:1px solid rgba(120,164,185,.22);
+  box-shadow:0 14px 45px rgba(0,0,0,.28);
+  backdrop-filter:blur(13px)
+}
+.section-heading,.daily-head {margin-bottom:9px}
+.section-heading h2,.daily-head h2 {font-size:22px;letter-spacing:1.2px}
+.mode-open-button {
+  border:1px solid rgba(38,217,232,.3);background:rgba(38,217,232,.08);
+  color:#bffaff;padding:9px 12px;font:700 10px var(--display);letter-spacing:1px
+}
+.mode-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mode-card {height:clamp(78px,12vh,112px);border-color:rgba(141,177,199,.25)}
+.mode-card.selected {border-color:var(--cyan);box-shadow:0 0 18px rgba(38,217,232,.12),inset 0 0 0 1px rgba(38,217,232,.2)}
+.mode-card:after {background:linear-gradient(0deg,rgba(4,9,16,.98),rgba(4,9,16,.08) 90%)}
+.mode-info {left:9px;bottom:8px}
+.mode-info b {font-size:clamp(10px,1vw,14px);line-height:1}
+.mode-info small {font-size:9px}
+.right-column {border-left:1px solid rgba(145,173,205,.16);padding-left:16px}
+.daily-head h2 {font-size:19px}
+.mission {padding:7px 0}
+.mission-icon {width:27px;height:27px}
+.mission b {font-size:12px}
+.mission small {font-size:9px}
+.reward {padding-top:8px}
+.main > footer {display:none}
+.toast {z-index:80}
+@media (max-width:1050px) {
+  .topbar {height:58px;padding:0 14px}
+  .layout {height:calc(100dvh - 58px)}
+  .sidebar {width:64px;min-width:64px;padding:10px 5px}
+  .nav-item {height:53px;min-height:53px;font-size:8px}
+  .nav-icon {font-size:18px}
+  .hero-copy {left:24px;top:12%;width:40%}
+  .hero h1 {font-size:clamp(48px,7vw,78px)}
+  .operator-stage {left:38%;right:7%;bottom:120px}
+  .bottom-content {left:10px;right:10px;bottom:8px;grid-template-columns:minmax(0,1.7fr) minmax(180px,.75fr);gap:10px;padding:9px}
+  .mode-grid {gap:5px}
+  .mode-card {height:clamp(65px,12vh,90px)}
+}
+@media (max-height:560px) and (orientation:landscape) {
+  .topbar {height:48px;min-height:48px}
+  .layout {height:calc(100dvh - 48px)}
+  .sidebar {width:58px;min-width:58px;padding:5px 4px}
+  .nav-item {height:43px;min-height:43px;font-size:7px}
+  .nav-icon {font-size:16px;line-height:17px}
+  .hero-copy {top:10%;left:clamp(14px,2.5vw,34px);width:37%}
+  .hero-copy .eyebrow {font-size:8px}
+  .hero h1 {font-size:clamp(40px,7.5vh,62px);margin:12px 0 8px}
+  .hero-copy p {font-size:10px;line-height:1.25;margin:6px 0}
+  .hero-actions {margin-top:10px}
+  .primary-btn,.secondary-btn {height:34px;min-width:0;padding:0 12px;font-size:10px}
+  .operator-stage {left:37%;right:5%;bottom:105px}
+  .stage-ring {width:min(33vh,190px);height:min(33vh,190px)}
+  .ring-two {width:min(42vh,240px);height:min(42vh,240px)}
+  .operator-id {bottom:5px}
+  .operator-id b {font-size:17px}
+  .operator-id span,.operator-id small {font-size:7px}
+  .operator-controls {bottom:5px}
+  .hero-side {top:4%;right:2%}
+  .season-card b {font-size:24px}
+  .hero-index {display:none}
+  .bottom-content {bottom:6px;padding:6px 8px;gap:8px;grid-template-columns:minmax(0,1.8fr) minmax(145px,.65fr)}
+  .section-heading,.daily-head {margin-bottom:5px}
+  .section-heading h2,.daily-head h2 {font-size:14px}
+  .mode-open-button {padding:5px 7px;font-size:8px}
+  .mode-card {height:58px}
+  .mode-info {bottom:5px;left:6px}
+  .mode-info b {font-size:9px}
+  .mode-info small {display:none}
+  .mode-number {font-size:8px;top:4px;left:5px}
+  .mode-check {width:14px;height:14px;top:4px;right:4px;font-size:9px}
+  .right-column {padding-left:8px}
+  .daily-head h2 {font-size:13px}
+  .mission {padding:3px 0;gap:5px}
+  .mission-icon {width:19px;height:19px;font-size:12px}
+  .mission b,.mission small,.mission strong {font-size:7px}
+  .progress {margin-top:2px}
+  .reward {font-size:7px;padding-top:4px}
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .topbar {height:58px}
+  .layout {height:auto;min-height:calc(100dvh - 58px);overflow:visible}
+  .sidebar {width:100%;min-width:0;height:54px;min-height:54px;flex-direction:row;justify-content:space-around;overflow-x:auto}
+  .nav-item {width:auto;min-width:55px;height:46px;min-height:46px;padding:4px 6px}
+  .nav-item.settings {margin-top:0}
+  .main {height:auto;min-height:calc(100dvh - 112px);overflow:visible;padding:0 0 12px}
+  .hero {position:relative;height:480px;min-height:480px;max-height:none}
+  .hero-copy {left:16px;top:22px;width:58%}
+  .hero h1 {font-size:clamp(46px,13vw,68px)}
+  .hero-copy p {font-size:12px;max-width:230px}
+  .operator-stage {left:20%;right:0;top:100px;bottom:0}
+  .hero-side {display:none}
+  .bottom-content {position:relative;left:auto;right:auto;bottom:auto;margin:0 8px;grid-template-columns:1fr;padding:12px;gap:14px}
+  .mode-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode-card {height:90px}
+  .right-column {border-left:0;border-top:1px solid var(--lobby-edge);padding:12px 0 0}
+  .main > footer {display:flex}
+}
