@@ -220,6 +220,8 @@ function closeModeSelector(){modeOverlay.classList.remove('open');modeOverlay.se
 document.querySelector('#openModeSelect').addEventListener('click',openModeSelector);
 document.querySelector('#closeModeSelect').addEventListener('click',closeModeSelector);
 document.querySelectorAll('.mode-card,.mode-choice').forEach(card=>card.addEventListener('click',()=>{if(card.dataset.mode==='Supervivencia'){notify('Este modo estará disponible en una próxima actualización.');return;}selectedMode=card.dataset.mode;syncModeSelection();if(card.classList.contains('mode-choice')) return;}));
+document.querySelectorAll('.mode-party-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.mode-party-btn').forEach(b=>b.classList.toggle('active',b===btn));}));
+document.querySelector('#modeRoomButton').addEventListener('click',()=>notify('Las salas personalizadas estarán disponibles próximamente.'));
 document.querySelector('#deploySelectedMode').addEventListener('click',()=>{closeModeSelector();openModal()});
 const modal=document.querySelector('#modal');
 function openModal(){document.querySelector('#modalText').textContent='Modo seleccionado: '+selectedMode+'.';document.querySelector('#confirmPlay').textContent=selectedMode==='Campo de entrenamiento'?'INICIAR ENTRENAMIENTO':'CONFIRMAR';modal.classList.add('open')}
