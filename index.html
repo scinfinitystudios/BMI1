@@ -45,7 +45,7 @@
         <div class="hero-side"><div class="season-card"><span>TEMPORADA</span><b>01</b><small>EL INICIO</small></div><div class="hero-index">NS / 001<br><span>TACTICAL DIVISION</span></div></div>
       </section>
       <section class="bottom-content">
-        <div class="mode-section"><div class="section-heading"><div><span class="eyebrow">SELECCIONA TU DESPLIEGUE</span><h2>MODOS DE JUEGO</h2></div><span class="mode-count">01 — 03</span></div>
+        <div class="mode-section"><div class="section-heading"><div><span class="eyebrow">SELECCIONA TU DESPLIEGUE</span><h2>MODOS DE JUEGO</h2></div><button class="mode-open-button" id="openModeSelect">CAMBIAR MODO <span>↗</span></button></div>
           <div class="mode-grid">
             <button class="mode-card selected" data-mode="Combate por equipos"><span class="mode-number">01</span><span class="mode-art art-team"></span><span class="mode-info"><b>COMBATE POR EQUIPOS</b><small>Dos equipos. Un objetivo.</small></span><span class="mode-check">✓</span></button>
             <button class="mode-card" data-mode="Todos contra todos"><span class="mode-number">02</span><span class="mode-art art-solo"></span><span class="mode-info"><b>TODOS CONTRA TODOS</b><small>Sobrevive por tu cuenta.</small></span></button>
@@ -57,6 +57,19 @@
       <footer><span>© 2026 INFINITY STUDIOS</span><span>NEON STRIKE BETA · PROTOTIPO DE LOBBY</span><span class="connection"><i></i> CONEXIÓN ESTABLE</span></footer>
     </main>
   </div>
+
+  <section class="mode-select-overlay" id="modeSelectOverlay" aria-hidden="true">
+    <div class="mode-select-screen">
+      <header class="mode-select-head"><div><span class="eyebrow">NEON STRIKE · CENTRO DE DESPLIEGUE</span><h2>SELECCIONAR MODO</h2><p>ELIGE TU TIPO DE COMBATE Y PREPÁRATE PARA DESPLEGARTE.</p></div><button class="mode-select-close" id="closeModeSelect" aria-label="Cerrar">×</button></header>
+      <div class="mode-select-feature"><div class="mode-select-kicker">MODOS DISPONIBLES <span>01 / 04</span></div><div class="mode-select-grid">
+        <button class="mode-choice active" data-mode="Combate por equipos"><span class="mode-choice-art art-team"></span><span class="mode-choice-shade"></span><span class="mode-choice-number">01</span><span class="mode-choice-copy"><b>COMBATE POR EQUIPOS</b><small>COOPERA · ATACA · DOMINA</small><em>Dos equipos. Un objetivo.</em></span><span class="mode-choice-select">SELECCIONAR</span></button>
+        <button class="mode-choice" data-mode="Todos contra todos"><span class="mode-choice-art art-solo"></span><span class="mode-choice-shade"></span><span class="mode-choice-number">02</span><span class="mode-choice-copy"><b>TODOS CONTRA TODOS</b><small>CADA OPERADOR POR SU CUENTA</small><em>Solo hay espacio para uno.</em></span><span class="mode-choice-select">SELECCIONAR</span></button>
+        <button class="mode-choice" data-mode="Campo de entrenamiento"><span class="mode-choice-art art-training"></span><span class="mode-choice-shade"></span><span class="mode-choice-number">03</span><span class="mode-choice-copy"><b>CAMPO DE ENTRENAMIENTO</b><small>AFINA TU PUNTERÍA</small><em>Practica sin presión.</em></span><span class="mode-choice-select">SELECCIONAR</span></button>
+        <button class="mode-choice locked" data-mode="Supervivencia"><span class="mode-choice-art art-survival"></span><span class="mode-choice-shade"></span><span class="mode-choice-number">04</span><span class="mode-choice-copy"><b>SUPERVIVENCIA</b><small>SUPERVIVE HASTA EL FINAL</small><em>El último escuadrón en pie.</em></span><span class="mode-choice-select">PRÓXIMAMENTE</span></button>
+      </div></div>
+      <footer class="mode-select-footer"><div><span>MODO SELECCIONADO</span><b id="modeSelectedName">COMBATE POR EQUIPOS</b></div><button class="mode-deploy-button" id="deploySelectedMode">CONFIRMAR MODO <span>→</span></button></footer>
+    </div>
+  </section>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">CENTRO DE DESPLIEGUE</span><h2 id="modalTitle">¿LISTO PARA COMBATIR?</h2><p id="modalText">Modo seleccionado: Combate por equipos.</p><div class="modal-actions"><button class="secondary-btn" id="cancelModal">VOLVER</button><button class="primary-btn" id="confirmPlay">CONFIRMAR</button></div></div></div>
   <section class="control-settings lobby-game-settings" id="settingsOverlay" aria-hidden="true">
