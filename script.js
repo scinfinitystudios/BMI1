@@ -101,8 +101,8 @@ function init3D() {
   if (!mount || !window.WebGLRenderingContext) return;
   try {
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(35,1,.1,40);
-    camera.position.set(0,1.85,5.2); camera.lookAt(0,1.25,0);
+    camera = new THREE.PerspectiveCamera(40,1,.1,40);
+    camera.position.set(0,1.82,5.8); camera.lookAt(0,1.12,0);
     renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,({low:.85,medium:1.25,high:1.8}[settings.graphics]||1.25)));
     renderer.setSize(mount.clientWidth,mount.clientHeight);
